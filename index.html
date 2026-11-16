@@ -3,8 +3,20 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://unpkg.com; connect-src 'self' https://ipwho.is https://ntfy.sh https://api.github.com https://*.workers.dev https://unpkg.com https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self';"/>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://unpkg.com; connect-src 'self' https://ntfy.sh https://api.github.com https://*.workers.dev https://unpkg.com https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self';"/>
   <title>António Salvador // INFOSEC</title>
+  <meta name="description" content="Portfólio de António Salvador, Analista de Segurança da Informação: certificações, formação, projetos e contacto."/>
+  <link rel="canonical" href="https://antoniojoserms.github.io/Portfolio/"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:locale" content="pt_BR"/>
+  <meta property="og:url" content="https://antoniojoserms.github.io/Portfolio/"/>
+  <meta property="og:title" content="António Salvador — Segurança da Informação"/>
+  <meta property="og:description" content="Analista de Segurança da Informação: certificações, formação, projetos e contacto."/>
+  <meta property="og:image" content="https://antoniojoserms.github.io/Portfolio/og.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23050d0a' stroke='%2300ff88' stroke-width='3'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='900' text-anchor='middle' fill='%2300ff88'%3EAS%3C/text%3E%3C/svg%3E"/>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1092,7 +1104,7 @@
   <div class="w-body">
     <p class="w-hello" id="w-hello"></p>
     <dl class="w-rows" id="w-rows"></dl>
-    <div class="w-foot">Detectado no seu navegador · nada é enviado a terceiros</div>
+    <div class="w-foot">Detectado no seu navegador · o site avisa o António da visita, sem IP nem localização</div>
   </div>
 </div>
 
@@ -1134,7 +1146,7 @@
       <div id="av">AS</div>
     </div>
 
-    <div id="gname" data-t="ANTÓNIO SALVADOR">ANTÓNIO SALVADOR</div>
+    <h1 id="gname" data-t="ANTÓNIO SALVADOR">ANTÓNIO SALVADOR</h1>
     <div id="role"></div>
 
     <!-- JARVIS WIDGET -->
@@ -1402,7 +1414,7 @@
     <button class="mc" onclick="closeM('recado')">✕</button>
     <div class="mt">// Deixar recado para o António //</div>
     <input id="rc-nome" type="text" placeholder="Seu nome (obrigatório)" maxlength="60" required/>
-    <input id="rc-tel" type="tel" inputmode="tel" placeholder="Seu telefone com DDD (obrigatório)" maxlength="20" required/>
+    <input id="rc-tel" type="tel" inputmode="tel" placeholder="Seu telefone com DDD (opcional)" maxlength="20"/>
     <textarea id="rc-msg" placeholder="Escreva sua mensagem..." maxlength="600"></textarea>
     <button id="rc-send" onclick="sendRecado()">Enviar recado</button>
     <div id="rc-status"></div>
@@ -1953,34 +1965,13 @@ const NTFY_URL = 'https://ntfy.sh/' + NTFY_TOPIC;
     };
   }
 
-  async function getLocation() {
-    try {
-      const res = await fetch('https://ipwho.is/');
-      const data = await res.json();
-      if (!data.success) return null;
-      return {
-        ip: data.ip,
-        city: data.city,
-        region: data.region,
-        country: data.country,
-        isp: data.connection && data.connection.isp,
-      };
-    } catch (e) {
-      return null;
-    }
-  }
-
-  async function notifyVisit() {
+  // O tópico do ntfy é público: nada de IP, localização ou dados pessoais aqui.
+  function notifyVisit() {
     const dev = getDeviceInfo();
-    const loc = await getLocation();
     const deviceLabel = `${dev.os} · ${dev.browser} · ${dev.isMobile ? 'Mobile' : 'Desktop'}`;
-    const locLabel = loc
-      ? `${loc.city || '?'}, ${loc.region || '?'}, ${loc.country || '?'} (IP: ${loc.ip})${loc.isp ? ' · ' + loc.isp : ''}`
-      : 'Localização indisponível';
 
     const message = [
       `Dispositivo: ${deviceLabel}`,
-      `Local: ${locLabel}`,
       `Idioma: ${dev.lang}`,
       `Tela: ${dev.screenInfo}`,
       `Referrer: ${document.referrer || 'direto'}`,
@@ -2029,7 +2020,7 @@ const NTFY_URL = 'https://ntfy.sh/' + NTFY_TOPIC;
     chipsEl.querySelectorAll('.jv-chip').forEach((c) => { c.disabled = busy; });
   }
 
-  // Identificação obrigatória antes da 1ª resposta: nome -> telefone -> responde a pergunta guardada.
+  // Identificação antes da 1ª resposta: nome -> telefone (opcional) -> responde a pergunta guardada.
   let etapa = 'nome'; // 'nome' (ainda não perguntou) | 'aguarda-nome' | 'aguarda-tel' | 'ok'
   let pergunta = '';
   let nomeVisitante = '';
@@ -2050,13 +2041,14 @@ const NTFY_URL = 'https://ntfy.sh/' + NTFY_TOPIC;
       sessao.nome = nomeVisitante;
       logEv(`informou o nome: ${nomeVisitante}`);
       etapa = 'aguarda-tel';
-      addMsg('bot', `Prazer, ${nomeVisitante}! Agora me diga o seu telefone com DDD.`);
-    } else if (text.replace(/\D/g, '').length < 10) { // shortcut: só conta dígitos, não valida o número
-      addMsg('bot', 'Esse telefone não parece completo. Informe com DDD, por favor (ex.: 51 99999-9999).');
+      addMsg('bot', `Prazer, ${nomeVisitante}! Se quiser que o António retorne, deixe o seu telefone com DDD — ou escreva "pular".`);
     } else {
       etapa = 'ok';
-      sessao.tel = text.slice(0, 20);
-      logEv(`informou o telefone: ${sessao.tel}`);
+      // Telefone é opcional: só guarda se parecer um número (10+ dígitos).
+      if (text.replace(/\D/g, '').length >= 10) {
+        sessao.tel = text.slice(0, 20);
+        logEv(`informou o telefone: ${sessao.tel}`);
+      }
       ask(pergunta, true);
     }
   }
@@ -2145,9 +2137,9 @@ window.addEventListener('pagehide', enviarSessao); // shortcut: aba fechada no c
 const WEB3FORMS_ACCESS_KEY = '684d98ec-3e75-41e4-9506-620910ec0f89';
 
 // Avisa o António por push (ntfy) e e-mail (Web3Forms); devolve [push, e-mail] do allSettled.
+// pushBody vai para um tópico público: nunca incluir nome, telefone ou mensagem.
 function enviarAviso(titulo, nome, tel, msg, pushBody) {
   const hora = new Date().toLocaleString('pt-BR');
-  pushBody = pushBody || [`De: ${nome}`, `Telefone: ${tel}`, `Mensagem: ${msg}`, `Hora: ${hora}`].join('\n');
   return Promise.allSettled([
     fetch(NTFY_URL, {
       method: 'POST',
@@ -2184,7 +2176,6 @@ async function sendRecado() {
   const msg = msgEl.value.trim();
 
   const erro = !nome ? 'Preencha o seu nome.'
-    : tel.replace(/\D/g, '').length < 10 ? 'Preencha o seu telefone com DDD.' // shortcut: só confere a quantidade de dígitos, não valida o número de verdade
     : !msg ? 'Escreva uma mensagem antes de enviar.'
     : '';
   if (erro) {
@@ -2198,11 +2189,13 @@ async function sendRecado() {
   statusEl.style.color = 'var(--td)';
 
   logEv(`enviou um recado: ${msg}`);
-  const results = await enviarAviso('Novo recado de visitante', nome, tel, msg);
+  const results = await enviarAviso('Novo recado de visitante', nome, tel, msg,
+    'Novo recado recebido. Conteúdo no e-mail.');
 
-  const pushOk = results[0].status === 'fulfilled';
+  // O recado só segue por e-mail, por isso é o e-mail que decide o sucesso.
+  const emailOk = results[1].status === 'fulfilled' && results[1].value.ok;
 
-  if (pushOk) {
+  if (emailOk) {
     statusEl.textContent = 'Recado enviado! Obrigado.';
     statusEl.style.color = 'var(--g)';
     msgEl.value = '';
