@@ -34,7 +34,7 @@
       --b:  rgba(0,255,136,0.15);
       --bh: rgba(0,255,136,0.55);
       --t:  #e0ffe8;
-      --td: rgba(224,255,232,0.42);
+      --td: rgba(224,255,232,0.66);
       --mono: 'Share Tech Mono', monospace;
       --orb:  'Orbitron', sans-serif;
     }
@@ -52,7 +52,7 @@
       position: fixed;
       inset: 0;
       z-index: 0;
-      opacity: 0.13;
+      opacity: 0.55;
       pointer-events: none;
       transition: opacity 0.6s;
     }
@@ -89,7 +89,7 @@
     #boot-text { line-height: 1.9; white-space: pre-wrap; max-width: 560px; }
     #boot-bar { width: 280px; height: 2px; background: rgba(0,255,136,.15); margin-top: 18px; border-radius: 2px; overflow: hidden; }
     #boot-fill { height: 100%; width: 0%; background: var(--g); box-shadow: 0 0 10px var(--g); transition: width .08s; }
-    #boot-skip { margin-top: 18px; background: transparent; border: 1px solid rgba(0,255,136,.25); color: var(--td); font-family: var(--mono); font-size: 11px; padding: 4px 14px; cursor: pointer; border-radius: 3px; letter-spacing: 1px; }
+    #boot-skip { margin-top: 18px; background: transparent; border: 1px solid rgba(0,255,136,.25); color: var(--td); font-family: var(--mono); font-size: 12px; padding: 4px 14px; cursor: pointer; border-radius: 3px; letter-spacing: 1px; }
     #boot-skip:hover { border-color: var(--g); color: var(--g); }
 
     /* ── WRAPPER ── */
@@ -107,7 +107,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 14px 0;
-      font-size: 10px;
+      font-size: 11px;
       letter-spacing: 2px;
       color: var(--gc);
       border-bottom: 1px solid rgba(0,255,136,.07);
@@ -207,7 +207,7 @@
     /* ── GLITCH NAME ── */
     #gname {
       font-family: var(--orb);
-      font-size: clamp(18px, 4.5vw, 24px);
+      font-size: clamp(20px, 5.6vw, 28px);
       font-weight: 900;
       letter-spacing: 3px;
       color: #fff;
@@ -250,7 +250,7 @@
 
     /* ── TYPED ROLE ── */
     #role {
-      font-size: 12px;
+      font-size: 13px;
       color: var(--g);
       margin-top: 8px;
       letter-spacing: 2px;
@@ -269,26 +269,27 @@
       flex-wrap: wrap;
     }
     .stat { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 10px; background: rgba(0,255,136,.03); border: 1px solid rgba(0,255,136,.1); border-radius: 4px; }
-    .sl { font-size: 8px; color: var(--td); letter-spacing: 1px; }
-    .sv { font-size: 12px; }
+    .sl { font-size: 10px; color: var(--td); letter-spacing: 1px; }
+    .sv { font-size: 13px; }
     .sv.g { color: var(--g); text-shadow: 0 0 8px var(--g); }
     .sv.c { color: var(--c); text-shadow: 0 0 8px var(--c); }
 
     /* ── TAGS ── */
     #tags { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin-top: 12px; }
-    .tag { font-size: 9px; color: var(--gc); background: rgba(0,255,136,.05); border: 1px solid rgba(0,255,136,.14); border-radius: 3px; padding: 3px 8px; letter-spacing: .8px; }
+    .tag { font-size: 11px; color: var(--gc); background: rgba(0,255,136,.05); border: 1px solid rgba(0,255,136,.14); border-radius: 3px; padding: 3px 8px; letter-spacing: .8px; }
 
     /* ── SECTION LABEL ── */
     .sec {
-      font-size: 9px;
+      font-size: 11px;
       letter-spacing: 3px;
       color: rgba(0,255,136,.35);
-      margin: 34px 0 12px;
+      margin: 0 0 14px;
+      font-weight: 400;
       display: flex;
       align-items: center;
       gap: 10px;
     }
-    .sec::before, .sec::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(0,255,136,.18), transparent); }
+    .sec::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(0,255,136,.18), transparent); }
 
     /* ── LINK ITEMS ── */
     .li {
@@ -345,7 +346,8 @@
       background: rgba(0,255,136,.07);
       border: 1px solid rgba(0,255,136,.15);
       display: flex; align-items: center; justify-content: center;
-      font-size: 18px;
+      font-size: 20px;
+      color: var(--g);
       flex-shrink: 0;
       transition: background .2s, border-color .2s, box-shadow .2s;
     }
@@ -365,7 +367,7 @@
       font-family: 'Inter', var(--mono);
     }
     .li-sub {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--td);
       margin-top: 2px;
       white-space: nowrap;
@@ -398,7 +400,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 11px;
+      font-size: 12px;
       color: var(--td);
     }
     .td { width: 11px; height: 11px; border-radius: 50%; }
@@ -407,7 +409,7 @@
     .tdg { background: #28c941; }
     #to {
       padding: 12px 14px;
-      font-size: 12px;
+      font-size: 13px;
       line-height: 1.75;
       max-height: 200px;
       overflow-y: auto;
@@ -419,7 +421,7 @@
     .tl.ok { color: #28c941; }
     .tl.err { color: #ff5f57; }
     .tl.cy { color: var(--c); }
-    .tl.hd { color: var(--g); font-size: 10px; letter-spacing: 1px; }
+    .tl.hd { color: var(--g); font-size: 11px; letter-spacing: 1px; }
     #tir {
       display: flex;
       align-items: center;
@@ -427,7 +429,7 @@
       border-top: 1px solid rgba(0,255,136,.09);
       gap: 6px;
     }
-    #tip { color: var(--g); font-size: 12px; white-space: nowrap; flex-shrink: 0; }
+    #tip { color: var(--g); font-size: 13px; white-space: nowrap; flex-shrink: 0; }
     #tin {
       flex: 1;
       background: transparent;
@@ -435,10 +437,10 @@
       outline: none;
       color: var(--t);
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 13px;
       caret-color: var(--g);
     }
-    #tin::placeholder { color: rgba(0,255,136,.2); }
+    #tin::placeholder { color: rgba(0,255,136,.45); }
 
     /* ── MODALS ── */
     .mov {
@@ -466,32 +468,28 @@
     }
     .mbox::-webkit-scrollbar { width: 3px; }
     .mbox::-webkit-scrollbar-thumb { background: rgba(0,255,136,.18); }
-    .mt { font-size: 11px; color: var(--g); text-align: center; margin-bottom: 18px; letter-spacing: 3px; text-transform: uppercase; }
+    .mt { font-size: 12px; color: var(--g); text-align: center; margin-bottom: 18px; letter-spacing: 3px; text-transform: uppercase; }
     .mc { position: absolute; top: 12px; right: 12px; background: transparent; border: 1px solid rgba(0,255,136,.18); border-radius: 4px; width: 26px; height: 26px; color: var(--td); font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .mc:hover { border-color: var(--g); color: var(--g); }
     .cc { background: rgba(0,255,136,.025); border: 1px solid rgba(0,255,136,.09); border-radius: 5px; padding: 11px 13px; margin-bottom: 7px; transition: border-color .2s; }
     .cc:hover { border-color: rgba(0,255,136,.28); }
     .cc:last-child { margin-bottom: 0; }
-    .cn { font-size: 13px; font-weight: 600; color: #fff; }
-    .ci { font-size: 11px; color: var(--gc); margin-top: 3px; }
-    .cd { font-size: 10px; color: var(--td); margin-top: 2px; }
-    .cl { display: inline-flex; align-items: center; gap: 4px; margin-top: 7px; font-size: 10px; color: var(--g) !important; text-decoration: none; border: 1px solid rgba(0,255,136,.22); padding: 2px 10px; border-radius: 3px; letter-spacing: .8px; transition: background .2s; }
+    .cn { font-size: 14px; font-weight: 600; color: #fff; }
+    .ci { font-size: 12px; color: var(--gc); margin-top: 3px; }
+    .cd { font-size: 12px; color: var(--td); margin-top: 2px; }
+    .cl { display: inline-flex; align-items: center; gap: 4px; margin-top: 7px; font-size: 11px; color: var(--g) !important; text-decoration: none; border: 1px solid rgba(0,255,136,.22); padding: 2px 10px; border-radius: 3px; letter-spacing: .8px; transition: background .2s; }
     .cl:hover { background: rgba(0,255,136,.08); }
 
-    /* ── SOCIAL ROW ── */
-    #socials { display: flex; justify-content: center; gap: 10px; margin-top: 10px; }
-    #socials a { width: 40px; height: 40px; border-radius: 50%; background: var(--s); border: 1px solid var(--b); display: flex; align-items: center; justify-content: center; font-size: 17px; text-decoration: none; color: var(--t); transition: background .2s, border-color .2s, box-shadow .2s, transform .15s; }
-    #socials a:hover { background: rgba(0,255,136,.12); border-color: var(--g); box-shadow: 0 0 14px rgba(0,255,136,.2); transform: translateY(-2px); }
-
-    footer { text-align: center; margin-top: 42px; font-size: 9px; color: rgba(0,255,136,.16); letter-spacing: 2px; }
+    footer { text-align: center; margin-top: 42px; font-size: 11px; color: rgba(0,255,136,.45); letter-spacing: 2px; }
 
     /* Glow radial overlay */
     #glow {
       position: fixed;
-      top: -200px; left: 50%;
-      transform: translateX(-50%);
-      width: 700px; height: 700px;
-      background: radial-gradient(circle, rgba(0,255,136,.055) 0%, transparent 65%);
+      inset: 0;
+      background:
+        radial-gradient(60% 50% at 12% 0%, rgba(0,255,136,.11), transparent 70%),
+        radial-gradient(50% 45% at 92% 8%, rgba(0,229,255,.10), transparent 70%),
+        radial-gradient(55% 50% at 60% 100%, rgba(0,255,136,.05), transparent 70%);
       pointer-events: none;
       z-index: 0;
     }
@@ -509,14 +507,14 @@
     .proj-card:last-child { margin-bottom: 0; }
 
     .proj-top { display: flex; align-items: flex-start; gap: 10px; }
-    .proj-icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+    .proj-icon { font-size: 22px; color: var(--c); flex-shrink: 0; margin-top: 1px; }
     .proj-info { flex: 1; min-width: 0; }
     .proj-name { font-size: 14px; font-weight: 600; color: #fff; font-family: 'Inter', var(--mono); }
-    .proj-desc { font-size: 11px; color: var(--td); margin-top: 3px; line-height: 1.5; }
+    .proj-desc { font-size: 13px; color: var(--td); margin-top: 3px; line-height: 1.5; }
 
     .proj-meta { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
     .proj-lang {
-      font-size: 10px;
+      font-size: 11px;
       color: var(--gc);
       background: rgba(0,255,136,.07);
       border: 1px solid rgba(0,255,136,.15);
@@ -534,7 +532,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 11px;
+      font-size: 12px;
       font-family: var(--mono);
       letter-spacing: .5px;
       padding: 5px 12px;
@@ -581,7 +579,7 @@
 
     @media(max-width:500px) {
       .lf { display: none; }
-      #gname { font-size: 16px; letter-spacing: 2px; }
+      #gname { font-size: 18px; letter-spacing: 2px; }
     }
 
     /* ── JARVIS WIDGET ── */
@@ -681,8 +679,8 @@
       background: linear-gradient(90deg, transparent, rgba(0,229,255,.9), transparent);
       animation: scan 2.6s ease-in-out infinite;
     }
-    #jv-name { font-size: 12px; font-weight: 600; color: var(--c); letter-spacing: 1.5px; }
-    #jv-status { font-size: 9px; color: var(--td); margin-top: 1px; }
+    #jv-name { font-size: 13px; font-weight: 600; color: var(--c); letter-spacing: 1.5px; }
+    #jv-status { font-size: 11px; color: var(--td); margin-top: 1px; }
     #jv-status .blink-dot { background: var(--c); box-shadow: 0 0 7px var(--c); }
     #jv-msgs {
       padding: 12px 14px;
@@ -691,7 +689,7 @@
       gap: 8px;
       max-height: 260px;
       overflow-y: auto;
-      font-size: 12px;
+      font-size: 14px;
       line-height: 1.55;
       position: relative;
       z-index: 1;
@@ -746,7 +744,7 @@
     }
     .jv-chip {
       font-family: var(--mono);
-      font-size: 10px;
+      font-size: 12px;
       letter-spacing: .3px;
       color: var(--c);
       background: rgba(0,229,255,.06);
@@ -764,7 +762,7 @@
       align-items: center;
       gap: 7px;
       padding: 0 14px 8px;
-      font-size: 10px;
+      font-size: 11px;
       letter-spacing: .5px;
       color: var(--c);
     }
@@ -795,10 +793,10 @@
       outline: none;
       color: var(--t);
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 14px;
       caret-color: var(--c);
     }
-    #jv-input::placeholder { color: rgba(0,229,255,.25); }
+    #jv-input::placeholder { color: rgba(0,229,255,.5); }
     #jv-send {
       background: rgba(0,229,255,.1);
       border: 1px solid rgba(0,229,255,.35);
@@ -820,7 +818,7 @@
       border-top: 1px solid rgba(0,229,255,.12);
       color: var(--c);
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: 13px;
       letter-spacing: .5px;
       padding: 9px 14px;
       cursor: pointer;
@@ -838,7 +836,7 @@
       border-radius: 5px;
       color: var(--t);
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 14px;
       padding: 9px 11px;
       outline: none;
       margin-bottom: 10px;
@@ -853,14 +851,14 @@
       border-radius: 5px;
       font-family: var(--mono);
       font-weight: 700;
-      font-size: 12px;
+      font-size: 14px;
       letter-spacing: .5px;
       padding: 10px;
       cursor: pointer;
     }
     #rc-send:hover { background: #00e87a; }
     #rc-send:disabled { opacity: .5; cursor: default; }
-    #rc-status { font-size: 11px; margin-top: 8px; text-align: center; min-height: 14px; }
+    #rc-status { font-size: 12px; margin-top: 8px; text-align: center; min-height: 14px; }
 
     /* ── HUD FRAME (viewport-fixed) ── */
     @keyframes hud-pulse { 0%,100%{opacity:.35} 50%{opacity:.85} }
@@ -914,7 +912,7 @@
     }
 
     /* ── GLASSMORPHISM PANELS ── */
-    .li, #jarvis, .proj-card, #term, .mbox, .stat {
+    .panel, #jarvis, #term, .mbox {
       backdrop-filter: blur(10px) saturate(1.3);
       -webkit-backdrop-filter: blur(10px) saturate(1.3);
     }
@@ -960,30 +958,6 @@
     body.has-fine-pointer #cursor-glow,
     body.has-fine-pointer #cursor-ring { opacity: 1; }
 
-    /* ── AMBIENT PARTICLES ── */
-    @keyframes drift-up {
-      0%   { transform: translateY(0) translateX(0); opacity: 0; }
-      10%  { opacity: .8; }
-      90%  { opacity: .8; }
-      100% { transform: translateY(-100vh) translateX(var(--dx, 20px)); opacity: 0; }
-    }
-    #particles {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    .particle {
-      position: absolute;
-      bottom: -10px;
-      width: 3px; height: 3px;
-      border-radius: 50%;
-      background: var(--g);
-      box-shadow: 0 0 6px var(--g), 0 0 12px rgba(0,255,136,.4);
-      animation: drift-up linear infinite;
-    }
-
     /* ── 3D TILT CARDS ── */
     .tilt {
       transform-style: preserve-3d;
@@ -1018,9 +992,9 @@
     /* ── WELCOME CARD ── */
     #welcome {
       position: fixed;
-      top: 18px;
+      bottom: 18px;
       left: 50%;
-      transform: translate(-50%, -14px);
+      transform: translate(-50%, 14px);
       z-index: 40;
       width: min(92vw, 380px);
       background: var(--bg);
@@ -1042,7 +1016,7 @@
       justify-content: space-between;
       padding: 8px 12px;
       border-bottom: 1px solid var(--b);
-      font-size: 9.5px;
+      font-size: 11px;
       letter-spacing: 1.5px;
       color: var(--gc);
     }
@@ -1069,7 +1043,7 @@
       grid-template-columns: auto 1fr;
       row-gap: 6px;
       column-gap: 12px;
-      font-size: 11.5px;
+      font-size: 12.5px;
     }
     #welcome .w-rows dt { color: var(--td); white-space: nowrap; }
     #welcome .w-rows dd { margin: 0; color: var(--t); }
@@ -1077,12 +1051,115 @@
       margin-top: 12px;
       padding-top: 10px;
       border-top: 1px dashed var(--b);
-      font-size: 9.5px;
+      font-size: 11px;
       color: var(--td);
       line-height: 1.5;
     }
     @media (prefers-reduced-motion: reduce) {
       #welcome { transition: none; }
+    }
+
+    /* ── BENTO: uma coluna no telemóvel, 2 no tablet, 4 no desktop ── */
+    #wrap { max-width: 660px; }
+    #topbar { margin-bottom: 20px; }
+    #bento { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+    #bento > * { min-width: 0; margin: 0; }
+    .panel {
+      background: linear-gradient(180deg, rgba(0,255,136,.04), rgba(2,8,5,.7));
+      border: 1px solid var(--b);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    /* 54px no topo: os anéis do avatar saem 34px para fora dele */
+    #profile { padding-top: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    #stats { display: grid; grid-template-columns: repeat(2, 1fr); width: 100%; }
+    #tin { min-width: 0; } /* sem isto o campo empurra o terminal para fora do ecrã no telemóvel */
+    #role { min-height: 2.8em; } /* reserva duas linhas: o texto digitado não faz a grelha saltar */
+    #jarvis { display: flex; flex-direction: column; border-radius: 14px; }
+    #jv-msgs { flex: 1 1 auto; }
+    #term { border-radius: 14px; display: flex; flex-direction: column; }
+    #to { flex: 1 1 auto; }
+    .li:last-child { margin-bottom: 0; }
+    .jv-chip { display: inline-flex; align-items: center; gap: 5px; }
+    #jv-leave-msg { display: flex; align-items: center; justify-content: center; gap: 6px; }
+
+    /* Certificações: carrossel no telemóvel, grelha a partir do tablet */
+    .cert-grid { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+    .cert-grid::-webkit-scrollbar { height: 3px; }
+    .cert-grid::-webkit-scrollbar-thumb { background: rgba(0,255,136,.25); }
+    .cert-grid .cc { flex: 0 0 78%; scroll-snap-align: start; margin: 0; display: flex; flex-direction: column; }
+    .cert-grid .cd { margin-bottom: 8px; }
+    .cert-grid .cl { margin-top: auto; align-self: flex-start; }
+
+    /* Cartão holográfico: o brilho segue --gx/--gy, que o código do tilt já atualiza */
+    .holo { overflow: hidden; }
+    .holo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 25%, rgba(0,229,255,.16) 42%, rgba(0,255,136,.16) 50%, rgba(178,120,255,.14) 58%, transparent 75%);
+      background-size: 300% 300%;
+      background-position: var(--gx, 50%) var(--gy, 50%);
+      mix-blend-mode: screen;
+      opacity: 0;
+      transition: opacity .25s;
+    }
+    .holo:hover::after, .holo.tilt-active::after { opacity: 1; }
+    .holo:hover { border-color: rgba(0,229,255,.45); box-shadow: 0 8px 30px -12px rgba(0,229,255,.35); }
+
+    #feat-list { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+    #feat-list .proj-card { margin: 0; display: flex; flex-direction: column; }
+    #feat-list .proj-btns { margin-top: auto; padding-top: 11px; }
+    #proj-all {
+      margin-top: 12px;
+      width: 100%;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      background: transparent;
+      border: 1px dashed var(--b);
+      border-radius: 8px;
+      color: var(--gc);
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 1px;
+      padding: 10px;
+      cursor: pointer;
+      transition: background .2s, border-color .2s, color .2s;
+    }
+    #proj-all:hover { background: var(--s); border-color: var(--g); color: var(--g); }
+
+    /* iOS amplia a página ao focar campos com letra abaixo de 16px */
+    @media (pointer: coarse) { input, textarea { font-size: 16px !important; } }
+
+    @media (min-width: 700px) {
+      #wrap { max-width: 920px; }
+      #bento {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas: "profile links" "jarvis jarvis" "certs certs" "proj proj" "edu term";
+      }
+      #profile { grid-area: profile; }
+      #jarvis  { grid-area: jarvis; }
+      #p-links { grid-area: links; }
+      #p-certs { grid-area: certs; }
+      #p-proj  { grid-area: proj; }
+      #p-edu   { grid-area: edu; }
+      #term    { grid-area: term; }
+      .cert-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; padding-bottom: 0; }
+      /* o terminal fica ao lado da formação: ocupa a altura da linha e faz scroll */
+      #to { flex: 1 1 0; min-height: 130px; max-height: none; }
+    }
+    @media (min-width: 1100px) {
+      #wrap { max-width: 1280px; }
+      #bento {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-areas: "profile jarvis jarvis links" "certs certs certs certs" "proj proj proj proj" "edu edu term term";
+      }
+      .cert-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      /* a conversa ocupa a altura da linha e faz scroll, em vez de esticar a grelha */
+      #jv-msgs { flex: 1 1 0; min-height: 180px; max-height: none; }
+      #welcome { left: auto; right: 28px; bottom: 28px; transform: translateY(14px); }
+      #welcome.show { transform: none; }
     }
   </style>
 </head>
@@ -1112,7 +1189,6 @@
 <canvas id="mx"></canvas>
 <div id="sl"></div>
 <div id="glow"></div>
-<div id="particles"></div>
 
 <!-- HUD FRAME -->
 <span class="hud-corner tl"></span>
@@ -1137,8 +1213,10 @@
     </div>
   </div>
 
+  <main id="bento">
+
   <!-- PROFILE -->
-  <div id="profile">
+  <section id="profile" class="panel reveal">
     <div id="av-wrap">
       <div class="ring r3"></div>
       <div class="ring r2"></div>
@@ -1149,8 +1227,37 @@
     <h1 id="gname" data-t="ANTÓNIO SALVADOR">ANTÓNIO SALVADOR</h1>
     <div id="role"></div>
 
-    <!-- JARVIS WIDGET -->
-    <div id="jarvis" class="tilt reveal">
+    <div id="stats">
+      <div class="stat">
+        <div class="sl">UPTIME</div>
+        <div class="sv c" id="uptime">00:00:00</div>
+      </div>
+      <div class="stat">
+        <div class="sl">STATUS</div>
+        <div class="sv g">SECURE</div>
+      </div>
+      <div class="stat">
+        <div class="sl">CLEARANCE</div>
+        <div class="sv">LV.4</div>
+      </div>
+      <div class="stat">
+        <div class="sl">THREAT</div>
+        <div class="sv g">LOW</div>
+      </div>
+    </div>
+
+    <div id="tags">
+      <span class="tag">INFOSEC</span>
+      <span class="tag">ETHICAL HACKING</span>
+      <span class="tag">LINUX</span>
+      <span class="tag">NETWORKING</span>
+      <span class="tag">BLUE TEAM</span>
+      <span class="tag">PENTESTING</span>
+    </div>
+  </section>
+
+  <!-- JARVIS WIDGET -->
+    <div id="jarvis" class="reveal">
       <span class="jv-corner tl"></span>
       <span class="jv-corner tr"></span>
       <span class="jv-corner bl"></span>
@@ -1170,10 +1277,10 @@
         <div class="jv-msg bot" id="jv-greeting">Olá, eu sou o JARVIS, assistente virtual do António. Pergunte sobre a carreira dele, cargo atual, certificações, idiomas ou formação — ou deixe um recado para ele.</div>
       </div>
       <div id="jv-suggestions">
-        <button class="jv-chip" type="button" data-q="Qual é o cargo atual dele?">💼 Cargo atual</button>
-        <button class="jv-chip" type="button" data-q="Quais certificações ele tem?">🏅 Certificações</button>
-        <button class="jv-chip" type="button" data-q="Quais idiomas ele fala?">🌐 Idiomas</button>
-        <button class="jv-chip" type="button" data-q="Qual a formação acadêmica dele?">🎓 Formação</button>
+        <button class="jv-chip" type="button" data-q="Qual é o cargo atual dele?"><ion-icon name="briefcase-outline"></ion-icon> Cargo atual</button>
+        <button class="jv-chip" type="button" data-q="Quais certificações ele tem?"><ion-icon name="ribbon-outline"></ion-icon> Certificações</button>
+        <button class="jv-chip" type="button" data-q="Quais idiomas ele fala?"><ion-icon name="language-outline"></ion-icon> Idiomas</button>
+        <button class="jv-chip" type="button" data-q="Qual a formação acadêmica dele?"><ion-icon name="school-outline"></ion-icon> Formação</button>
       </div>
       <div id="jv-typing" style="display:none;">
         <span class="jv-dots"><span></span><span></span><span></span></span>
@@ -1183,43 +1290,15 @@
         <input id="jv-input" type="text" placeholder="Pergunte algo ao JARVIS..." autocomplete="off" maxlength="300"/>
         <button type="submit" id="jv-send">➤</button>
       </form>
-      <button id="jv-leave-msg" type="button" onclick="openM('recado')">📨 Deixar recado para o António</button>
+      <button id="jv-leave-msg" type="button" onclick="openM('recado')"><ion-icon name="paper-plane-outline"></ion-icon> Deixar recado para o António</button>
     </div>
-
-    <div id="stats">
-      <div class="stat reveal">
-        <div class="sl">UPTIME</div>
-        <div class="sv c" id="uptime">00:00:00</div>
-      </div>
-      <div class="stat reveal">
-        <div class="sl">STATUS</div>
-        <div class="sv g">SECURE</div>
-      </div>
-      <div class="stat reveal">
-        <div class="sl">CLEARANCE</div>
-        <div class="sv">LV.4</div>
-      </div>
-      <div class="stat reveal">
-        <div class="sl">THREAT</div>
-        <div class="sv g">LOW</div>
-      </div>
-    </div>
-
-    <div id="tags">
-      <span class="tag">INFOSEC</span>
-      <span class="tag">ETHICAL HACKING</span>
-      <span class="tag">LINUX</span>
-      <span class="tag">NETWORKING</span>
-      <span class="tag">BLUE TEAM</span>
-      <span class="tag">PENTESTING</span>
-    </div>
-  </div>
 
   <!-- LINKS -->
-  <div class="sec"><span>// CONTACTOS &amp; REDES</span></div>
+  <section id="p-links" class="panel reveal">
+  <h2 class="sec"><span>// CONTACTOS &amp; REDES</span></h2>
 
   <a class="li tilt reveal" href="https://www.linkedin.com/in/antoniojrms/" target="_blank" rel="noopener noreferrer">
-    <div class="li-ico">💼</div>
+    <div class="li-ico"><ion-icon name="logo-linkedin"></ion-icon></div>
     <div class="li-txt">
       <div class="li-name">LinkedIn</div>
       <div class="li-sub">linkedin.com/in/antoniojrms</div>
@@ -1228,7 +1307,7 @@
   </a>
 
   <a class="li tilt reveal" href="https://github.com/AntoniojoseRMS" target="_blank" rel="noopener noreferrer">
-    <div class="li-ico">🐙</div>
+    <div class="li-ico"><ion-icon name="logo-github"></ion-icon></div>
     <div class="li-txt">
       <div class="li-name">GitHub</div>
       <div class="li-sub">github.com/AntoniojoseRMS</div>
@@ -1237,7 +1316,7 @@
   </a>
 
   <a class="li tilt reveal" href="mailto:antoniojmoraissalvador@gmail.com">
-    <div class="li-ico">✉️</div>
+    <div class="li-ico"><ion-icon name="mail-outline"></ion-icon></div>
     <div class="li-txt">
       <div class="li-name">E-mail</div>
       <div class="li-sub">antoniojmoraissalvador@gmail.com</div>
@@ -1246,7 +1325,7 @@
   </a>
 
   <a class="li tilt reveal" href="https://api.whatsapp.com/send/?phone=5551991707737" target="_blank" rel="noopener noreferrer">
-    <div class="li-ico">💬</div>
+    <div class="li-ico"><ion-icon name="logo-whatsapp"></ion-icon></div>
     <div class="li-txt">
       <div class="li-name">WhatsApp</div>
       <div class="li-sub">+55 51 99170-7737</div>
@@ -1255,7 +1334,7 @@
   </a>
 
   <a class="li tilt reveal" href="https://instagram.com/Antoniojrms" target="_blank" rel="noopener noreferrer">
-    <div class="li-ico">📸</div>
+    <div class="li-ico"><ion-icon name="logo-instagram"></ion-icon></div>
     <div class="li-txt">
       <div class="li-name">Instagram</div>
       <div class="li-sub">@Antoniojrms</div>
@@ -1263,56 +1342,89 @@
     <span class="li-arr">›</span>
   </a>
 
-  <button class="li tilt reveal" onclick="openM('certs')">
-    <div class="li-ico">🏅</div>
-    <div class="li-txt">
-      <div class="li-name">Certificações</div>
-      <div class="li-sub">12 licenças e certificados profissionais</div>
+  </section>
+
+  <!-- CERTIFICAÇÕES -->
+  <section id="p-certs" class="panel reveal">
+  <h2 class="sec"><span>// CERTIFICAÇÕES · 12</span></h2>
+  <div class="cert-grid">
+    <div class="cc holo tilt">
+      <div class="cn">Perícia Digital, Investigação e Prevenção a Fraudes na Era da IA</div>
+      <div class="ci">IBSEC - Instituto Brasileiro de Cibersegurança</div>
+      <div class="cd">jul. 2026 · ID: 5de5e06d081280a1</div>
+      <a class="cl" href="https://certs.ibsec.com.br?cert_hash=5de5e06d081280a1" target="_blank" rel="noopener noreferrer">▸ VER CREDENCIAL</a>
     </div>
-    <span class="li-arr">›</span>
-  </button>
-
-  <button class="li tilt reveal" onclick="openM('edu')">
-    <div class="li-ico">🎓</div>
-    <div class="li-txt">
-      <div class="li-name">Formação Académica</div>
-      <div class="li-sub">3 diplomas · certificados em PDF</div>
+    <div class="cc holo tilt">
+      <div class="cn">Analista SOC na Era da IA</div>
+      <div class="ci">IBSEC - Instituto Brasileiro de Cibersegurança</div>
+      <div class="cd">jul. 2026 · ID: 77aef6ff0ac2180c</div>
+      <a class="cl" href="https://certs.ibsec.com.br?cert_hash=77aef6ff0ac2180c" target="_blank" rel="noopener noreferrer">▸ VER CREDENCIAL</a>
     </div>
-    <span class="li-arr">›</span>
-  </button>
-
-  <button class="li tilt reveal" onclick="openM('proj')">
-    <div class="li-ico">🖥️</div>
-    <div class="li-txt">
-      <div class="li-name">Projetos</div>
-      <div class="li-sub">Repositórios públicos no GitHub</div>
+    <div class="cc holo tilt"><div class="cn">Nexthink Associate</div><div class="ci">Nexthink</div></div>
+    <div class="cc holo tilt"><div class="cn">IT Support Associate</div><div class="ci">Nexthink</div></div>
+    <div class="cc holo tilt"><div class="cn">IT Support Professional</div><div class="ci">Nexthink</div></div>
+    <div class="cc holo tilt">
+      <div class="cn">CRPO — Certified Ransomware Protection Officer</div>
+      <div class="ci">ICTTF - United for Digital Resilience</div>
+      <div class="cd">fev. 2026 · ID: 64d63660ac9488bbf50f3e76</div>
+      <a class="cl" href="https://mycourse.app/cuewiFxSN4aozzbr1" target="_blank" rel="noopener noreferrer">▸ VER CREDENCIAL</a>
     </div>
-    <span class="li-arr">›</span>
-  </button>
-
-
-  <!-- SOCIAL ICONS -->
-  <div id="socials">
-    <a href="https://www.linkedin.com/in/antoniojrms/" target="_blank" rel="noopener noreferrer" title="LinkedIn">
-      <ion-icon name="logo-linkedin"></ion-icon>
-    </a>
-    <a href="https://github.com/AntoniojoseRMS" target="_blank" rel="noopener noreferrer" title="GitHub">
-      <ion-icon name="logo-github"></ion-icon>
-    </a>
-    <a href="mailto:antoniojmoraissalvador@gmail.com" title="E-mail">
-      <ion-icon name="mail-outline"></ion-icon>
-    </a>
-    <a href="https://api.whatsapp.com/send/?phone=5551991707737" target="_blank" rel="noopener noreferrer" title="WhatsApp">
-      <ion-icon name="logo-whatsapp"></ion-icon>
-    </a>
-    <a href="https://instagram.com/Antoniojrms" target="_blank" rel="noopener noreferrer" title="Instagram">
-      <ion-icon name="logo-instagram"></ion-icon>
-    </a>
+    <div class="cc holo tilt">
+      <div class="cn">Introduction to Cybersecurity</div>
+      <div class="ci">Cisco</div>
+      <div class="cd">fev. 2026</div>
+      <a class="cl" href="https://www.credly.com/badges/b3bd9674-3b27-4a63-b90f-cad1fb4c59a2/linked_in_profile" target="_blank" rel="noopener noreferrer">▸ VER CREDENCIAL</a>
+    </div>
+    <div class="cc holo tilt">
+      <div class="cn">Segurança em Linux</div>
+      <div class="ci">IBSEC - Instituto Brasileiro de Cibersegurança</div>
+      <div class="cd">fev. 2026</div>
+      <a class="cl" href="https://certs.ibsec.com.br?cert_hash=c9966ec4d0b375a0" target="_blank" rel="noopener noreferrer">▸ VER CREDENCIAL</a>
+    </div>
+    <div class="cc holo tilt">
+      <div class="cn">Getting Started in Cybersecurity 3.0</div>
+      <div class="ci">Fortinet</div>
+      <div class="cd">fev. 2026</div>
+      <a class="cl" href="https://www.credly.com/badges/13ec5088-ef79-4844-a36c-31bb2120385e/linked_in_profile" target="_blank" rel="noopener noreferrer">▸ VER CREDENCIAL</a>
+    </div>
+    <div class="cc holo tilt"><div class="cn">Introdução ao Sistema Operacional Linux</div><div class="ci">Udemy</div><div class="cd">jan. 2026</div></div>
+    <div class="cc holo tilt"><div class="cn">Hacker Ético Profissional com Kali Linux v2023</div><div class="ci">Udemy</div><div class="cd">mai. 2023</div></div>
+    <div class="cc holo tilt"><div class="cn">Redes TCP/IP</div><div class="ci">Udemy</div><div class="cd">mai. 2022</div></div>
   </div>
+  </section>
+
+  <!-- PROJETOS -->
+  <section id="p-proj" class="panel reveal">
+  <h2 class="sec"><span>// PROJETOS EM DESTAQUE</span></h2>
+  <div id="feat-list"></div>
+  <button id="proj-all" type="button" onclick="openM('proj')">Ver todos os projetos <ion-icon name="arrow-forward-outline"></ion-icon></button>
+  </section>
+
+  <!-- FORMAÇÃO -->
+  <section id="p-edu" class="panel reveal">
+  <h2 class="sec"><span>// FORMAÇÃO ACADÉMICA</span></h2>
+    <div class="cc holo tilt">
+      <div class="cn">MBA em Cybersecurity e Cybercrimes</div>
+      <div class="ci">Anhanguera Educacional</div>
+      <div class="cd">Jul 2023 – Dez 2023 · Pós-graduação · Concluído</div>
+      <a class="cl" href="https://antoniojoserms.github.io/Portfolio/Cybersecurity%20e%20cybercrimes.pdf" target="_blank" rel="noopener noreferrer">▸ VER CERTIFICADO</a>
+    </div>
+    <div class="cc holo tilt">
+      <div class="cn">Graphic Design</div>
+      <div class="ci">Anhanguera Educacional</div>
+      <div class="cd">Nov 2023 – Mai 2024 · Pós-graduação · Concluído</div>
+      <a class="cl" href="https://antoniojoserms.github.io/Portfolio/Design%20Gra%CC%81fico.pdf" target="_blank" rel="noopener noreferrer">▸ VER CERTIFICADO</a>
+    </div>
+    <div class="cc holo tilt">
+      <div class="cn">Análise e Desenvolvimento de Sistemas</div>
+      <div class="ci">Estácio</div>
+      <div class="cd">Jan 2021 – Jul 2023 · Bacharelado · Concluído</div>
+      <a class="cl" href="https://antoniojoserms.github.io/Portfolio/ADS.pdf" target="_blank" rel="noopener noreferrer">▸ VER CERTIFICADO</a>
+    </div>
+  </section>
 
   <!-- INTERACTIVE TERMINAL -->
-  <div class="sec"><span>// INTERACTIVE SHELL</span></div>
-  <div id="term" class="tilt reveal">
+  <div id="term" class="reveal">
     <div id="th">
       <span class="td tdr"></span>
       <span class="td tdy"></span>
@@ -1329,83 +1441,9 @@
     </div>
   </div>
 
+  </main>
+
   <footer class="reveal">// © 2026 ANTÓNIO SALVADOR · INFOSEC · ALL RIGHTS RESERVED //</footer>
-</div>
-
-<!-- MODAL CERTS -->
-<div id="m-certs" class="mov" onclick="overlayClick(event,'certs')">
-  <div class="mbox">
-    <button class="mc" onclick="closeM('certs')">✕</button>
-    <div class="mt">// 12 Certificações //</div>
-    <div class="cc">
-      <div class="cn">Perícia Digital, Investigação e Prevenção a Fraudes na Era da IA</div>
-      <div class="ci">IBSEC - Instituto Brasileiro de Cibersegurança</div>
-      <div class="cd">jul. 2026 · ID: 5de5e06d081280a1</div>
-      <a class="cl" href="https://certs.ibsec.com.br?cert_hash=5de5e06d081280a1" target="_blank" rel="noopener noreferrer">▸ VER CREDENCIAL</a>
-    </div>
-    <div class="cc">
-      <div class="cn">Analista SOC na Era da IA</div>
-      <div class="ci">IBSEC - Instituto Brasileiro de Cibersegurança</div>
-      <div class="cd">jul. 2026 · ID: 77aef6ff0ac2180c</div>
-      <a class="cl" href="https://certs.ibsec.com.br?cert_hash=77aef6ff0ac2180c" target="_blank" rel="noopener noreferrer">▸ VER CREDENCIAL</a>
-    </div>
-    <div class="cc"><div class="cn">Nexthink Associate</div><div class="ci">Nexthink</div></div>
-    <div class="cc"><div class="cn">IT Support Associate</div><div class="ci">Nexthink</div></div>
-    <div class="cc"><div class="cn">IT Support Professional</div><div class="ci">Nexthink</div></div>
-    <div class="cc">
-      <div class="cn">CRPO — Certified Ransomware Protection Officer</div>
-      <div class="ci">ICTTF - United for Digital Resilience</div>
-      <div class="cd">fev. 2026 · ID: 64d63660ac9488bbf50f3e76</div>
-      <a class="cl" href="https://mycourse.app/cuewiFxSN4aozzbr1" target="_blank" rel="noopener noreferrer">▸ VER CREDENCIAL</a>
-    </div>
-    <div class="cc">
-      <div class="cn">Introduction to Cybersecurity</div>
-      <div class="ci">Cisco</div>
-      <div class="cd">fev. 2026</div>
-      <a class="cl" href="https://www.credly.com/badges/b3bd9674-3b27-4a63-b90f-cad1fb4c59a2/linked_in_profile" target="_blank" rel="noopener noreferrer">▸ VER CREDENCIAL</a>
-    </div>
-    <div class="cc">
-      <div class="cn">Segurança em Linux</div>
-      <div class="ci">IBSEC - Instituto Brasileiro de Cibersegurança</div>
-      <div class="cd">fev. 2026</div>
-      <a class="cl" href="https://certs.ibsec.com.br?cert_hash=c9966ec4d0b375a0" target="_blank" rel="noopener noreferrer">▸ VER CREDENCIAL</a>
-    </div>
-    <div class="cc">
-      <div class="cn">Getting Started in Cybersecurity 3.0</div>
-      <div class="ci">Fortinet</div>
-      <div class="cd">fev. 2026</div>
-      <a class="cl" href="https://www.credly.com/badges/13ec5088-ef79-4844-a36c-31bb2120385e/linked_in_profile" target="_blank" rel="noopener noreferrer">▸ VER CREDENCIAL</a>
-    </div>
-    <div class="cc"><div class="cn">Introdução ao Sistema Operacional Linux</div><div class="ci">Udemy</div><div class="cd">jan. 2026</div></div>
-    <div class="cc"><div class="cn">Hacker Ético Profissional com Kali Linux v2023</div><div class="ci">Udemy</div><div class="cd">mai. 2023</div></div>
-    <div class="cc"><div class="cn">Redes TCP/IP</div><div class="ci">Udemy</div><div class="cd">mai. 2022</div></div>
-  </div>
-</div>
-
-<!-- MODAL EDU -->
-<div id="m-edu" class="mov" onclick="overlayClick(event,'edu')">
-  <div class="mbox">
-    <button class="mc" onclick="closeM('edu')">✕</button>
-    <div class="mt">// Formação Académica //</div>
-    <div class="cc">
-      <div class="cn">MBA em Cybersecurity e Cybercrimes</div>
-      <div class="ci">Anhanguera Educacional</div>
-      <div class="cd">Jul 2023 – Dez 2023 · Pós-graduação · Concluído</div>
-      <a class="cl" href="https://antoniojoserms.github.io/Portfolio/Cybersecurity%20e%20cybercrimes.pdf" target="_blank" rel="noopener noreferrer">▸ VER CERTIFICADO</a>
-    </div>
-    <div class="cc">
-      <div class="cn">Graphic Design</div>
-      <div class="ci">Anhanguera Educacional</div>
-      <div class="cd">Nov 2023 – Mai 2024 · Pós-graduação · Concluído</div>
-      <a class="cl" href="https://antoniojoserms.github.io/Portfolio/Design%20Gra%CC%81fico.pdf" target="_blank" rel="noopener noreferrer">▸ VER CERTIFICADO</a>
-    </div>
-    <div class="cc">
-      <div class="cn">Análise e Desenvolvimento de Sistemas</div>
-      <div class="ci">Estácio</div>
-      <div class="cd">Jan 2021 – Jul 2023 · Bacharelado · Concluído</div>
-      <a class="cl" href="https://antoniojoserms.github.io/Portfolio/ADS.pdf" target="_blank" rel="noopener noreferrer">▸ VER CERTIFICADO</a>
-    </div>
-  </div>
 </div>
 
 <!-- MODAL RECADO -->
@@ -1433,22 +1471,54 @@
 <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
 <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 <script>
-/* ── MATRIX RAIN ── */
+/* ── FUNDO: REDE DE NÓS (padrão) · CHUVA MATRIX (comando `matrix` do terminal) ── */
 (function() {
   const cv = document.getElementById('mx');
   const cx = cv.getContext('2d');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ch = 'ABCDEFGHIJKLMNOPQRSTUVWXYZアイウエオカキクケコサシスセソ0123456789@#$%^&*[]{}|;:<>?/\\';
-  let drops = [];
+  const LINK = 140; // distância máxima (px) para ligar dois nós
+  let drops = [], nodes = [], mouse = null, matrix = false, last = 0;
 
   function resize() {
+    const widthChanged = cv.width !== window.innerWidth;
     cv.width  = window.innerWidth;
     cv.height = window.innerHeight;
-    drops = Array(Math.floor(cv.width / 18)).fill(0).map(() => Math.random() * -50);
+    // No telemóvel a barra de endereço dispara resize ao fazer scroll: só refaz tudo se a largura mudar.
+    if (widthChanged) {
+      drops = Array(Math.floor(cv.width / 18)).fill(0).map(() => Math.random() * -50);
+      const n = Math.min(90, Math.floor(cv.width * cv.height / 16000));
+      nodes = Array.from({ length: n }, () => ({
+        x: Math.random() * cv.width, y: Math.random() * cv.height,
+        vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+      }));
+    }
+    if (still) draw();
   }
-  resize();
-  window.addEventListener('resize', resize);
 
-  setInterval(() => {
+  function drawNet() {
+    cx.clearRect(0, 0, cv.width, cv.height);
+    nodes.forEach((p) => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > cv.width)  p.vx *= -1;
+      if (p.y < 0 || p.y > cv.height) p.vy *= -1;
+    });
+    const pts = mouse ? nodes.concat(mouse) : nodes; // o cursor conta como um nó, a ciano
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i];
+      for (let j = i + 1; j < pts.length; j++) {
+        const b = pts[j];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d >= LINK) continue;
+        const fade = 1 - d / LINK;
+        cx.strokeStyle = b === mouse ? `rgba(0,229,255,${(fade * 0.9).toFixed(2)})` : `rgba(0,255,136,${(fade * 0.45).toFixed(2)})`;
+        cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke();
+      }
+      if (a !== mouse) { cx.fillStyle = 'rgba(0,255,136,.9)'; cx.fillRect(a.x - 1.2, a.y - 1.2, 2.4, 2.4); }
+    }
+  }
+
+  function drawMatrix() {
     cx.fillStyle = 'rgba(5,13,10,0.055)';
     cx.fillRect(0, 0, cv.width, cv.height);
     drops.forEach((y, i) => {
@@ -1460,7 +1530,28 @@
       if (y * 18 > cv.height && Math.random() > 0.97) drops[i] = 0;
       drops[i] += 0.5 + Math.random() * 0.5;
     });
-  }, 55);
+  }
+
+  function draw() { (matrix ? drawMatrix : drawNet)(); }
+
+  function frame(t) {
+    requestAnimationFrame(frame);
+    if (!matrix) return drawNet();
+    if (t - last > 55) { last = t; drawMatrix(); } // a chuva mantém o ritmo original (~18 fps)
+  }
+
+  window.toggleMatrix = function() {
+    matrix = !matrix;
+    cx.clearRect(0, 0, cv.width, cv.height);
+    if (still) draw();
+    return matrix;
+  };
+
+  resize();
+  window.addEventListener('resize', resize);
+  window.addEventListener('pointermove', (e) => { mouse = { x: e.clientX, y: e.clientY }; });
+  document.addEventListener('mouseleave', () => { mouse = null; });
+  if (!still) requestAnimationFrame(frame); // com movimento reduzido fica um único quadro estático
 })();
 
 /* ── BOOT SEQUENCE ── */
@@ -1706,7 +1797,7 @@ function overlayClick(e, id) {
   if (e.target === document.getElementById('m-' + id)) closeM(id);
 }
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { closeM('certs'); closeM('edu'); closeM('recado'); closeM('proj'); }
+  if (e.key === 'Escape') { closeM('recado'); closeM('proj'); }
 });
 
 /* ── INTERACTIVE TERMINAL ── */
@@ -1714,6 +1805,8 @@ const to  = document.getElementById('to');
 const tin = document.getElementById('tin');
 const hist = [];
 let hi = -1;
+
+const goTo = id => document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
 
 const CMDS = {
   help: () => [
@@ -1723,8 +1816,8 @@ const CMDS = {
     ['cy', '  whoami   → perfil do operador'],
     ['cy', '  skills   → stack técnico'],
     ['cy', '  contact  → canais de contacto'],
-    ['cy', '  certs    → listar certificações (abre modal)'],
-    ['cy', '  edu      → formação académica (abre modal)'],
+    ['cy', '  certs    → listar certificações (vai ao painel)'],
+    ['cy', '  edu      → formação académica (vai ao painel)'],
     ['cy', '  ls       → listar links'],
     ['cy', '  status   → estado do sistema'],
     ['cy', '  matrix   → alternar modo matrix'],
@@ -1749,7 +1842,7 @@ const CMDS = {
     ['cy',   '  Ethical Hacking    [█████████░░░░░] 70%'],
     ['cy',   '  Kali / Pentesting  [████████░░░░░░] 65%'],
     ['cy',   '  Análise de Sistemas[█████████████░] 90%'],
-    ['ok',   '> TOTAL CERTIFICAÇÕES: 10 | DIPLOMAS: 3'],
+    ['ok',   '> TOTAL CERTIFICAÇÕES: 12 | DIPLOMAS: 3'],
   ],
   contact: () => [
     ['ok',   '> CANAIS DE CONTACTO:'],
@@ -1766,7 +1859,7 @@ const CMDS = {
     ['info', '  drwxr-xr-x  email/'],
     ['info', '  drwxr-xr-x  whatsapp/'],
     ['info', '  drwxr-xr-x  instagram/'],
-    ['info', '  -rw-r--r--  certifications.json  (10 items)'],
+    ['info', '  -rw-r--r--  certifications.json  (12 items)'],
     ['info', '  -rw-r--r--  education.json        (3 items)'],
   ],
   status: () => {
@@ -1781,14 +1874,9 @@ const CMDS = {
       ['ok',   '> TODOS OS SISTEMAS NOMINAIS ✓'],
     ];
   },
-  certs: () => { openM('certs'); return [['ok', '> Abrindo certificações...']]; },
-  edu:   () => { openM('edu');   return [['ok', '> Abrindo formação académica...']]; },
-  matrix: () => {
-    const cv = document.getElementById('mx');
-    const on = parseFloat(cv.style.opacity || 0.13) < 0.2;
-    cv.style.opacity = on ? 0.55 : 0.13;
-    return [['ok', '> Matrix mode ' + (on ? 'INTENSIFICADO' : 'NORMAL')]];
-  },
+  certs: () => { goTo('p-certs'); return [['ok', '> A mostrar certificações...']]; },
+  edu:   () => { goTo('p-edu');   return [['ok', '> A mostrar formação académica...']]; },
+  matrix: () => [['ok', '> Modo matrix ' + (toggleMatrix() ? 'ATIVADO' : 'DESATIVADO')]],
   clear: () => { to.innerHTML = ''; return null; },
 };
 
@@ -1839,13 +1927,13 @@ tin.addEventListener('keydown', e => {
 document.getElementById('term').addEventListener('click', () => tin.focus());
 
 /* ── PROJETOS ── */
-const PROJ_ICONS = { HTML:'🌐', JavaScript:'⚡', Python:'🐍', CSS:'🎨', Java:'☕', 'C++':'⚙️', TypeScript:'💙', Shell:'🖥️' };
-const PROJ_SKIP = ['links']; // repo da própria página
+const PROJ_ICONS = { HTML:'logo-html5', JavaScript:'logo-javascript', Python:'logo-python', CSS:'logo-css3', TypeScript:'code-slash-outline', Shell:'terminal-outline' }; // nomes do ionicons
+const PROJ_SKIP = ['Portfolio']; // repo da própria página
 
 // Projetos externos (fora do GitHub) — sempre aparecem no topo
 const EXTRA_PROJECTS = [
   {
-    icon: '✝️',
+    icon: 'wallet-outline',
     name: 'JMJ Coreia 2027 — Peregrinação',
     desc: 'Painel de acompanhamento de pagamentos de peregrinos para a Jornada Mundial da Juventude Seul 2027. Gestão de carnês, parcelas e resumo geral por peregrino.',
     lang: 'JavaScript',
@@ -1874,7 +1962,7 @@ function buildProjCard({ icon, name, desc, lang, liveUrl, ghUrl, badge, updated,
   const safeLiveUrl = escapeAttr(liveUrl);
   return `<div class="proj-card tilt">
     <div class="proj-top">
-      <div class="proj-icon">${escapeHtml(icon)}</div>
+      <div class="proj-icon"><ion-icon name="${escapeHtml(icon)}"></ion-icon></div>
       <div class="proj-info">
         <div class="proj-name">${escapeHtml(name)}</div>
         <div class="proj-desc">${escapeHtml(desc)}</div>
@@ -1883,8 +1971,8 @@ function buildProjCard({ icon, name, desc, lang, liveUrl, ghUrl, badge, updated,
     <div class="proj-meta">
       ${lang ? `<span class="proj-lang ${escapeHtml(langClass)}">${escapeHtml(lang)}</span>` : ''}
       ${badge ? `<span class="proj-lang" style="color:var(--c);border-color:rgba(0,229,255,.25);background:rgba(0,229,255,.06);">${escapeHtml(badge)}</span>` : ''}
-      ${updated ? `<span style="font-size:10px;color:var(--td);">Atualizado: ${escapeHtml(updated)}</span>` : ''}
-      ${stars > 0 ? `<span style="font-size:10px;color:var(--td);">⭐ ${escapeHtml(stars)}</span>` : ''}
+      ${updated ? `<span style="font-size:11px;color:var(--td);">Atualizado: ${escapeHtml(updated)}</span>` : ''}
+      ${stars > 0 ? `<span style="font-size:11px;color:var(--td);">★ ${escapeHtml(stars)}</span>` : ''}
     </div>
     <div class="proj-btns">
       ${safeGhUrl  ? `<a class="proj-btn gh"   href="${safeGhUrl}"  target="_blank" rel="noopener noreferrer">⌥ Ver Código</a>` : ''}
@@ -1892,6 +1980,21 @@ function buildProjCard({ icon, name, desc, lang, liveUrl, ghUrl, badge, updated,
     </div>
   </div>`;
 }
+
+// Destaques fixos no painel: sem chamada à API, aparecem logo ao carregar.
+const FEATURED = [
+  { repo: 'phishing-awareness-simulator', icon: 'shield-checkmark-outline', lang: 'JavaScript', name: 'Simulador de Phishing',
+    desc: 'Treino de conscientização: caixa de entrada simulada, verificador de URLs suspeitas e de força de senha.' },
+  { repo: 'Gerador-de-hash', icon: 'finger-print-outline', lang: 'HTML', name: 'Gerador de Hash',
+    desc: 'MD5, SHA-1, SHA-256 e SHA-512 calculados 100% no navegador.' },
+  { repo: 'Gerador-de-senhas', icon: 'key-outline', lang: 'HTML', name: 'Gerador de Senhas',
+    desc: 'Senhas aleatórias com medidor de força em bits, geradas 100% localmente.' },
+];
+document.getElementById('feat-list').innerHTML = FEATURED.map(p => buildProjCard({
+  ...p,
+  ghUrl: 'https://github.com/AntoniojoseRMS/' + p.repo,
+  liveUrl: 'https://antoniojoserms.github.io/' + p.repo + '/',
+})).join('');
 
 let projLoaded = false;
 
@@ -1908,7 +2011,7 @@ async function loadProjects() {
     const extraHtml = EXTRA_PROJECTS.map(p => buildProjCard(p)).join('');
 
     const repoHtml = filtered.map(r => buildProjCard({
-      icon: PROJ_ICONS[r.language] || '📁',
+      icon: PROJ_ICONS[r.language] || 'folder-open-outline',
       name: r.name.replace(/-/g,' ').replace(/\b\w/g, c => c.toUpperCase()),
       desc: r.description || 'Sem descrição.',
       lang: r.language || '',
@@ -2231,25 +2334,6 @@ async function sendRecado() {
     requestAnimationFrame(loop);
   }
   loop();
-})();
-
-/* ── AMBIENT PARTICLES ── */
-(function() {
-  const wrap = document.getElementById('particles');
-  const COUNT = 24;
-  for (let i = 0; i < COUNT; i++) {
-    const p = document.createElement('div');
-    p.className = 'particle';
-    const left = Math.random() * 100;
-    const duration = 8 + Math.random() * 14;
-    const delay = Math.random() * 16;
-    const dx = (Math.random() * 60 - 30) + 'px';
-    p.style.left = left + 'vw';
-    p.style.setProperty('--dx', dx);
-    p.style.animationDuration = duration + 's';
-    p.style.animationDelay = delay + 's';
-    wrap.appendChild(p);
-  }
 })();
 
 /* ── 3D TILT + GLARE ── */
