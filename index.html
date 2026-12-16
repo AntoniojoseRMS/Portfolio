@@ -2126,29 +2126,41 @@ const NTFY_URL = 'https://ntfy.sh/' + NTFY_TOPIC;
     return m && !['K', 'Mobile', 'Tablet'].includes(m[1].trim()) ? m[1].trim() : '';
   }
 
-  // Estado/país aproximado pelo IP (geojs.io); o IP em si não é enviado ao ntfy.
-  async function getRegion() {
+  // Estado/país e operadora, aproximados pelo IP (geojs.io); o IP em si não é enviado ao ntfy.
+  async function getGeo() {
     try {
       const r = await fetch('https://get.geojs.io/v1/ip/geo.json', { signal: AbortSignal.timeout?.(3000) });
       const g = await r.json();
-      return [g.region, g.country].filter(Boolean).join(', ');
-    } catch { return ''; }
+      return { region: [g.region, g.country].filter(Boolean).join(', '), isp: g.organization_name || '' };
+    } catch { return {}; }
   }
 
-  // O tópico do ntfy é público: só estado/país, nunca IP, cidade ou dados pessoais.
+  // De onde veio a visita: utm_source do link (ex.: bio do Instagram) ou o site anterior.
+  function getOrigin() {
+    const src = (new URLSearchParams(location.search).get('utm_source') || '').toLowerCase();
+    const names = { ig: 'Instagram', instagram: 'Instagram', li: 'LinkedIn', linkedin: 'LinkedIn', wa: 'WhatsApp', whatsapp: 'WhatsApp' };
+    if (src) return names[src] || src;
+    try { return new URL(document.referrer).hostname; } catch { return 'direto'; }
+  }
+
+  // O tópico do ntfy é público: só estado/país e operadora, nunca IP ou cidade.
   async function notifyVisit() {
     const dev = getDeviceInfo();
-    const [model, region] = await Promise.all([getModel(), getRegion()]);
+    const [model, geo] = await Promise.all([getModel(), getGeo()]);
+    // Nome só quando o próprio António o põe no link que envia: ?de=Maria-RH
+    const visitante = (new URLSearchParams(location.search).get('de') || '').slice(0, 40);
     const deviceLabel = [model, dev.os, dev.browser, dev.isMobile ? 'Mobile' : 'Desktop'].filter(Boolean).join(' · ');
 
     const message = [
-      `Local: ${region || 'desconhecido'}`,
+      visitante && `Visitante: ${visitante}`,
+      `Origem: ${getOrigin()}`,
+      `Local: ${geo.region || 'desconhecido'}`,
+      `Operadora: ${geo.isp || 'desconhecida'}`,
       `Dispositivo: ${deviceLabel}`,
       `Idioma: ${dev.lang}`,
       `Tela: ${dev.screenInfo}`,
-      `Referrer: ${document.referrer || 'direto'}`,
       `Hora: ${new Date().toLocaleString('pt-BR')}`,
-    ].join('\n');
+    ].filter(Boolean).join('\n');
 
     fetch(NTFY_URL, {
       method: 'POST',
