@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://unpkg.com; connect-src 'self' https://ntfy.sh https://api.github.com https://*.workers.dev https://unpkg.com https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self';"/>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://unpkg.com; connect-src 'self' https://ntfy.sh https://get.geojs.io https://api.github.com https://*.workers.dev https://unpkg.com https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self';"/>
   <title>António Salvador // INFOSEC</title>
   <meta name="description" content="Portfólio de António Salvador, Analista de Segurança da Informação: certificações, formação, projetos e contacto."/>
   <link rel="canonical" href="https://antoniojoserms.github.io/Portfolio/"/>
@@ -1682,9 +1682,9 @@ function showWelcome() {
   else if (ua.includes('Safari/')) browser = 'Safari';
   let os = 'Desconhecido';
   if (ua.includes('Windows')) os = 'Windows';
+  else if (/iPhone|iPad/.test(ua)) os = 'iOS';
   else if (ua.includes('Mac OS')) os = 'macOS';
   else if (ua.includes('Android')) os = 'Android';
-  else if (/iPhone|iPad/.test(ua)) os = 'iOS';
   else if (ua.includes('Linux')) os = 'Linux';
 
   const rowsData = [
@@ -2057,9 +2057,9 @@ const NTFY_URL = 'https://ntfy.sh/' + NTFY_TOPIC;
     else if (ua.includes('Safari/')) browser = 'Safari';
     let os = 'Desconhecido';
     if (ua.includes('Windows')) os = 'Windows';
+    else if (/iPhone|iPad/.test(ua)) os = 'iOS';
     else if (ua.includes('Mac OS')) os = 'macOS';
     else if (ua.includes('Android')) os = 'Android';
-    else if (/iPhone|iPad/.test(ua)) os = 'iOS';
     else if (ua.includes('Linux')) os = 'Linux';
     return {
       browser, os, isMobile,
@@ -2068,12 +2068,36 @@ const NTFY_URL = 'https://ntfy.sh/' + NTFY_TOPIC;
     };
   }
 
-  // O tópico do ntfy é público: nada de IP, localização ou dados pessoais aqui.
-  function notifyVisit() {
+  // Modelo do aparelho: iOS não o expõe; no Android vem do Client Hints ou do user agent.
+  async function getModel() {
+    const ua = navigator.userAgent;
+    if (/iPhone/.test(ua)) return 'iPhone';
+    if (/iPad/.test(ua)) return 'iPad';
+    try {
+      const { model } = await navigator.userAgentData.getHighEntropyValues(['model']);
+      if (model) return model;
+    } catch {}
+    const m = ua.match(/Android [^;)]+; ([^;)]+)/);
+    return m && !['K', 'Mobile', 'Tablet'].includes(m[1].trim()) ? m[1].trim() : '';
+  }
+
+  // Estado/país aproximado pelo IP (geojs.io); o IP em si não é enviado ao ntfy.
+  async function getRegion() {
+    try {
+      const r = await fetch('https://get.geojs.io/v1/ip/geo.json', { signal: AbortSignal.timeout?.(3000) });
+      const g = await r.json();
+      return [g.region, g.country].filter(Boolean).join(', ');
+    } catch { return ''; }
+  }
+
+  // O tópico do ntfy é público: só estado/país, nunca IP, cidade ou dados pessoais.
+  async function notifyVisit() {
     const dev = getDeviceInfo();
-    const deviceLabel = `${dev.os} · ${dev.browser} · ${dev.isMobile ? 'Mobile' : 'Desktop'}`;
+    const [model, region] = await Promise.all([getModel(), getRegion()]);
+    const deviceLabel = [model, dev.os, dev.browser, dev.isMobile ? 'Mobile' : 'Desktop'].filter(Boolean).join(' · ');
 
     const message = [
+      `Local: ${region || 'desconhecido'}`,
       `Dispositivo: ${deviceLabel}`,
       `Idioma: ${dev.lang}`,
       `Tela: ${dev.screenInfo}`,
