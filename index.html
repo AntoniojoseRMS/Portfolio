@@ -555,6 +555,11 @@
     }
     .proj-btn.live:hover { background: #00e87a; }
 
+    .proj-card[hidden] { display: none; }
+    #proj-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .pf { font: 11px var(--mono); color: var(--td); background: transparent; border: 1px solid rgba(0,255,136,.15); border-radius: 999px; padding: 4px 11px; cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
+    .pf:hover { color: #fff; border-color: rgba(0,255,136,.35); }
+    .pf[aria-pressed="true"] { color: #000; background: var(--g); border-color: var(--g); }
     .proj-loading { text-align: center; padding: 30px; color: var(--td); font-size: 12px; }
     .proj-loading::after { content: ''; animation: bd .8s infinite; display: inline-block; margin-left: 4px; color: var(--g); }
 
@@ -1233,16 +1238,16 @@
         <div class="sv c" id="uptime">00:00:00</div>
       </div>
       <div class="stat">
-        <div class="sl">STATUS</div>
-        <div class="sv g">SECURE</div>
+        <div class="sl">PROJETOS</div>
+        <div class="sv g" id="st-proj">—</div>
       </div>
       <div class="stat">
-        <div class="sl">CLEARANCE</div>
-        <div class="sv">LV.4</div>
+        <div class="sl">CERTIFICAÇÕES</div>
+        <div class="sv g" id="st-cert">0</div>
       </div>
       <div class="stat">
-        <div class="sl">THREAT</div>
-        <div class="sv g">LOW</div>
+        <div class="sl">ANOS DE ESTUDO</div>
+        <div class="sv g" id="st-anos">0</div>
       </div>
     </div>
 
@@ -1464,6 +1469,7 @@
   <div class="mbox">
     <button class="mc" onclick="closeM('proj')">✕</button>
     <div class="mt">// Projetos no GitHub //</div>
+    <div id="proj-filters" role="group" aria-label="Filtrar por linguagem"></div>
     <div id="proj-list"><div class="proj-loading">Carregando projetos</div></div>
   </div>
 </div>
@@ -1596,6 +1602,7 @@ function endBoot() {
   b.classList.add('out');
   setTimeout(() => b.style.display = 'none', 520);
   startUptime();
+  startCounters();
   startTyping();
   showWelcome();
   decodeJarvisGreeting();
@@ -1606,6 +1613,7 @@ function skipBoot() {
   t0 = Date.now();
   document.getElementById('boot').style.display = 'none';
   startUptime();
+  startCounters();
   startTyping();
   showWelcome();
   decodeJarvisGreeting();
@@ -1755,6 +1763,24 @@ function startUptime() {
     const s = Math.floor((e % 60000) / 1000);
     document.getElementById('uptime').textContent = `${pad(h)}:${pad(m)}:${pad(s)}`;
   }, 1000);
+}
+
+/* ── CONTADORES DO PERFIL ── */
+function countUp(el, n) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = n; return; }
+  const start = performance.now();
+  (function step(now) {
+    const k = Math.min((now - start) / 1400, 1);
+    el.textContent = Math.round(n * (1 - (1 - k) ** 3)); // ease-out
+    if (k < 1) requestAnimationFrame(step);
+  })(start);
+}
+
+async function startCounters() {
+  countUp(document.getElementById('st-cert'), document.querySelectorAll('#p-certs .cc').length);
+  countUp(document.getElementById('st-anos'), new Date().getFullYear() - 2021); // ADS começou em 2021
+  const n = await loadProjects();
+  if (n) countUp(document.getElementById('st-proj'), n);
 }
 
 /* ── TYPING ANIMATION ── */
@@ -1960,7 +1986,7 @@ function buildProjCard({ icon, name, desc, lang, liveUrl, ghUrl, badge, updated,
   const langClass = (lang||'').toLowerCase().replace(/[^a-z]/g,'');
   const safeGhUrl = escapeAttr(ghUrl);
   const safeLiveUrl = escapeAttr(liveUrl);
-  return `<div class="proj-card tilt">
+  return `<div class="proj-card tilt" data-lang="${escapeHtml(lang || '')}">
     <div class="proj-top">
       <div class="proj-icon"><ion-icon name="${escapeHtml(icon)}"></ion-icon></div>
       <div class="proj-info">
@@ -1996,10 +2022,12 @@ document.getElementById('feat-list').innerHTML = FEATURED.map(p => buildProjCard
   liveUrl: 'https://antoniojoserms.github.io/' + p.repo + '/',
 })).join('');
 
-let projLoaded = false;
+// Uma só chamada à API, partilhada pelo contador do perfil e pela janela de projetos.
+let projPromise;
+function loadProjects() { return projPromise ||= fetchProjects(); }
 
-async function loadProjects() {
-  if (projLoaded) return;
+// Resolve com o nº de projetos (0 se a API falhar).
+async function fetchProjects() {
   const el = document.getElementById('proj-list');
   try {
     const res = await fetch('https://api.github.com/users/AntoniojoseRMS/repos?per_page=100&sort=updated');
@@ -2023,13 +2051,30 @@ async function loadProjects() {
     })).join('');
 
     el.innerHTML = extraHtml + repoHtml || '<div class="proj-loading">Nenhum projeto encontrado.</div>';
-    projLoaded = true;
+    renderProjFilters();
+    return EXTRA_PROJECTS.length + filtered.length;
   } catch(e) {
     // Se a API falhar, mostra pelo menos os extras
     const extraHtml = EXTRA_PROJECTS.map(p => buildProjCard(p)).join('');
     el.innerHTML = extraHtml + `<div class="proj-loading" style="margin-top:10px;">Não foi possível carregar repositórios GitHub.<br><span style="color:var(--r);font-size:10px;">${escapeHtml(e.message)}</span></div>`;
-    projLoaded = true;
+    renderProjFilters();
+    return 0;
   }
+}
+
+function renderProjFilters() {
+  const bar = document.getElementById('proj-filters');
+  const cards = [...document.querySelectorAll('#proj-list .proj-card')];
+  const langs = [...new Set(cards.map(c => c.dataset.lang).filter(Boolean))].sort();
+  if (langs.length < 2) { bar.innerHTML = ''; return; }
+  bar.innerHTML = ['', ...langs].map(l =>
+    `<button type="button" class="pf" data-l="${escapeHtml(l)}" aria-pressed="${!l}">${escapeHtml(l || 'Todos')}</button>`).join('');
+  bar.onclick = (e) => {
+    const b = e.target.closest('.pf');
+    if (!b) return;
+    bar.querySelectorAll('.pf').forEach(x => x.setAttribute('aria-pressed', x === b));
+    cards.forEach(c => { c.hidden = !!b.dataset.l && c.dataset.lang !== b.dataset.l; });
+  };
 }
 
 // intercept openM para carregar projetos ao abrir
