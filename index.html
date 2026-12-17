@@ -1279,7 +1279,7 @@
         </div>
       </div>
       <div id="jv-msgs">
-        <div class="jv-msg bot" id="jv-greeting">Olá, eu sou o JARVIS, assistente virtual do António. Pergunte sobre a carreira dele, cargo atual, certificações, idiomas ou formação — ou deixe um recado para ele.</div>
+        <div class="jv-msg bot" id="jv-greeting">Bah, tchê! Eu sou o JARVIS, o assistente do António. Pergunta à vontade sobre a carreira dele, o cargo atual, as certificações, os idiomas ou a formação — ou deixa um recado pra ele.</div>
       </div>
       <div id="jv-suggestions">
         <button class="jv-chip" type="button" data-q="Qual é o cargo atual dele?"><ion-icon name="briefcase-outline"></ion-icon> Cargo atual</button>
@@ -1726,7 +1726,7 @@ function showWelcome() {
 }
 
 /* ── JARVIS GREETING DECODE ── */
-const JV_GREETING_TEXT = 'Olá, eu sou o JARVIS, assistente virtual do António. Pergunte sobre a carreira dele, cargo atual, certificações, idiomas ou formação — ou deixe um recado para ele.';
+const JV_GREETING_TEXT = 'Bah, tchê! Eu sou o JARVIS, o assistente do António. Pergunta à vontade sobre a carreira dele, o cargo atual, as certificações, os idiomas ou a formação — ou deixa um recado pra ele.';
 
 function decodeJarvisGreeting() {
   const el = document.getElementById('jv-greeting');
@@ -2229,13 +2229,13 @@ const JARVIS_WORKER_URL = 'https://jarvis-portfolio.antoniojmoraissalvador.worke
       pergunta = text;
       logEv(`perguntou ao JARVIS: ${text}`);
       etapa = 'aguarda-nome';
-      addMsg('bot', 'Bah, antes de te responder, me conta: com quem eu tô falando? Qual é o teu nome?');
+      addMsg('bot', 'Mas bá, que bom te ver por aqui, vivente! Antes de te responder, me conta: qual é o teu nome?');
     } else if (etapa === 'aguarda-nome') {
       nomeVisitante = text.slice(0, 60);
       sessao.nome = nomeVisitante;
       logEv(`informou o nome: ${nomeVisitante}`);
       etapa = 'aguarda-contato';
-      addMsg('bot', `Tchê, ${nomeVisitante}! Pra não ficarmos como totais desconhecidos — eu, tu e o António —, me informa teu celular com DDD e um e-mail!`);
+      addMsg('bot', 'Tchê! Pra não ficarmos como totais desconhecidos — eu, tu e o António —, me passa teu celular com DDD e um e-mail, que daí a gente segue a prosa!');
     } else {
       // Aceita os dois juntos ("(51) 99999-8888 e joao@x.com") ou um de cada vez.
       const email = (text.match(/[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+/) || [''])[0].slice(0, 100);
@@ -2249,14 +2249,14 @@ const JARVIS_WORKER_URL = 'https://jarvis-portfolio.antoniojmoraissalvador.worke
         logEv(`informou o celular: ${sessao.tel}`);
       }
       if (!sessao.tel && !sessao.email) {
-        addMsg('bot', `Bah, ${trata()}, não peguei nem o celular nem o e-mail. Manda os dois assim, ó: (51) 99999-8888 e nome@exemplo.com`);
+        addMsg('bot', `Capaz, ${trata()}! Não peguei nem o celular nem o e-mail. Manda os dois assim, ó: (51) 99999-8888 e nome@exemplo.com`);
       } else if (!sessao.tel) {
-        addMsg('bot', `Bah, ${trata()}, o e-mail tá anotado! Agora só falta teu celular com DDD, tipo (51) 99999-8888.`);
+        addMsg('bot', `Tri, o e-mail tá anotado! Agora só falta teu celular com DDD, ${trata()}, tipo (51) 99999-8888.`);
       } else if (!sessao.email) {
         addMsg('bot', `Bah, ${trata()}, o celular tá anotado! Agora só falta um e-mail, tipo nome@exemplo.com.`);
       } else {
         etapa = 'ok';
-        addMsg('bot', `Tri legal, ${nomeVisitante}! Agora sim, bora pra tua pergunta.`);
+        addMsg('bot', 'Feito, tchê! Tri legal te conhecer. Agora sim, bora pra tua pergunta.');
         ask(pergunta, true);
       }
     }
@@ -2278,11 +2278,11 @@ const JARVIS_WORKER_URL = 'https://jarvis-portfolio.antoniojmoraissalvador.worke
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
-      const reply = data.reply || 'Desculpe, não consegui gerar uma resposta agora.';
+      const reply = data.reply || 'Bah, deu um branco aqui e não consegui responder. Pergunta de novo?';
       addMsg('bot', reply);
       history.push({ role: 'assistant', content: reply });
     } catch (e) {
-      addMsg('err', 'JARVIS está indisponível no momento. Deixe um recado pelo botão abaixo ou contacte o António diretamente.');
+      addMsg('err', 'Barbaridade, o JARVIS rateou e tá fora do ar agora. Deixa um recado no botão aqui embaixo ou fala direto com o António.');
     } finally {
       setBusy(false);
       inputEl.focus();
