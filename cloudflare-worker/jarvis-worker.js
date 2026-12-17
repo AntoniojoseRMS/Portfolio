@@ -111,7 +111,8 @@ async function sendTelegram(r, env, corsHeaders) {
   const text = [
     campo(r.titulo, 100) || 'Recado do portfólio',
     `Nome: ${campo(r.nome, 60) || '—'}`,
-    `Telefone: ${campo(r.tel, 30) || '—'}`,
+    `E-mail: ${campo(r.email, 100) || '—'}`,
+    `Celular: ${campo(r.tel, 30) || '—'}`,
     `Hora: ${campo(r.hora, 30)}`,
     '',
     msg,
