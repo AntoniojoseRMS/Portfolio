@@ -167,8 +167,8 @@ export default {
     try {
       const aiMessages = [{ role: 'system', content: SYSTEM_PROMPT }, ...messages];
 
-      // Modelo open-source gratuito via Cloudflare Workers AI (binding "AI").
-      const result = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fp8', {
+      // Modelo open-source via Cloudflare Workers AI (binding "AI"). O llama-3.1-8b foi descontinuado em 2026-11-20.
+      const result = await env.AI.run('@cf/meta/llama-4-scout-17b-16e-instruct', {
         messages: aiMessages,
         max_tokens: 400,
       });
