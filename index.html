@@ -2088,6 +2088,8 @@ window.openM = function(id) {
 /* ── CONFIG COMPARTILHADA (ntfy.sh) ── */
 const NTFY_TOPIC = 'antonio-portfolio-d82271601989';
 const NTFY_URL = 'https://ntfy.sh/' + NTFY_TOPIC;
+// Worker do Cloudflare: responde ao JARVIS e reencaminha recados para o Telegram.
+const JARVIS_WORKER_URL = 'https://jarvis-portfolio.antoniojmoraissalvador.workers.dev';
 
 /* ── NOTIFICAÇÃO DE ACESSO (ntfy.sh) ── */
 (function() {
@@ -2177,9 +2179,6 @@ const NTFY_URL = 'https://ntfy.sh/' + NTFY_TOPIC;
 
 /* ── JARVIS CHAT (via Cloudflare Worker + Claude API) ── */
 (function() {
-  // Substitua pela URL do seu Worker depois de publicá-lo no Cloudflare.
-  const JARVIS_WORKER_URL = 'https://jarvis-portfolio.antoniojmoraissalvador.workers.dev';
-
   const msgsEl = document.getElementById('jv-msgs');
   const formEl = document.getElementById('jv-form');
   const inputEl = document.getElementById('jv-input');
@@ -2317,10 +2316,10 @@ document.addEventListener('click', (e) => {
 }, true);
 window.addEventListener('pagehide', enviarSessao); // shortcut: aba fechada no celular pode não disparar; o timer de 2 min cobre o resto
 
-/* ── ENVIAR RECADO (ntfy.sh push + Web3Forms e-mail) ── */
+/* ── ENVIAR RECADO (ntfy.sh push + Web3Forms e-mail + Telegram via Worker) ── */
 const WEB3FORMS_ACCESS_KEY = '684d98ec-3e75-41e4-9506-620910ec0f89';
 
-// Avisa o António por push (ntfy) e e-mail (Web3Forms); devolve [push, e-mail] do allSettled.
+// Avisa o António por push (ntfy), e-mail (Web3Forms) e Telegram (Worker); devolve [push, e-mail, telegram] do allSettled.
 // pushBody vai para um tópico público: nunca incluir nome, telefone ou mensagem.
 function enviarAviso(titulo, nome, tel, msg, pushBody) {
   const hora = new Date().toLocaleString('pt-BR');
@@ -2346,6 +2345,13 @@ function enviarAviso(titulo, nome, tel, msg, pushBody) {
             hora,
           }),
         }),
+    fetch(JARVIS_WORKER_URL, {
+      method: 'POST',
+      keepalive: true,
+      // text/plain evita o preflight CORS, que o keepalive não suporta em todos os navegadores
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ recado: { titulo, nome, tel, msg, hora } }),
+    }),
   ]);
 }
 
@@ -2376,10 +2382,9 @@ async function sendRecado() {
   const results = await enviarAviso('Novo recado de visitante', nome, tel, msg,
     'Novo recado recebido. Conteúdo no e-mail.');
 
-  // O recado só segue por e-mail, por isso é o e-mail que decide o sucesso.
-  const emailOk = results[1].status === 'fulfilled' && results[1].value.ok;
-
-  if (emailOk) {
+  // O conteúdo segue por e-mail e Telegram: basta um dos dois chegar.
+  const ok = (r) => r.status === 'fulfilled' && r.value.ok;
+  if (ok(results[1]) || ok(results[2])) {
     statusEl.textContent = 'Recado enviado! Obrigado.';
     statusEl.style.color = 'var(--g)';
     msgEl.value = '';

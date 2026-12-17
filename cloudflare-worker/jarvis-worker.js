@@ -4,6 +4,9 @@
 // Necessário: adicionar o binding "AI" ao Worker (Settings > Bindings > Add >
 // Workers AI > variável "AI") — nenhuma chave/secret precisa ser criada.
 //
+// Recados para o Telegram (opcional): em Settings > Variables and Secrets, adicionar os
+// secrets TELEGRAM_TOKEN (token do @BotFather) e TELEGRAM_CHAT_ID (o seu chat id).
+//
 // Depois de publicar, copie a URL do Worker (algo como
 // https://jarvis-portfolio.SEU-SUBDOMINIO.workers.dev) e cole em
 // JARVIS_WORKER_URL no index.html do portfólio.
@@ -97,6 +100,30 @@ function sanitizeMessages(raw) {
   return clean.length ? clean : null;
 }
 
+// Reencaminha um recado do site para o Telegram do António (texto simples, sem parse_mode).
+async function sendTelegram(r, env, corsHeaders) {
+  if (!env.TELEGRAM_TOKEN || !env.TELEGRAM_CHAT_ID) {
+    return jsonResponse({ ok: false }, 503, corsHeaders);
+  }
+  const campo = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+  const msg = campo(r.msg, 3500); // o Telegram aceita até 4096 caracteres por mensagem
+  if (!msg) return jsonResponse({ ok: false }, 400, corsHeaders);
+  const text = [
+    campo(r.titulo, 100) || 'Recado do portfólio',
+    `Nome: ${campo(r.nome, 60) || '—'}`,
+    `Telefone: ${campo(r.tel, 30) || '—'}`,
+    `Hora: ${campo(r.hora, 30)}`,
+    '',
+    msg,
+  ].join('\n');
+  const res = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_TOKEN}/sendMessage`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text }),
+  });
+  return jsonResponse({ ok: res.ok }, res.ok ? 200 : 502, corsHeaders);
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get('Origin');
@@ -125,6 +152,10 @@ export default {
       body = await request.json();
     } catch {
       return jsonResponse({ reply: 'Requisição inválida.' }, 400, corsHeaders);
+    }
+
+    if (body && typeof body.recado === 'object' && body.recado) {
+      return sendTelegram(body.recado, env, corsHeaders);
     }
 
     const messages = sanitizeMessages(body.messages);
