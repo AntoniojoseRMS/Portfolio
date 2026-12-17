@@ -2213,6 +2213,11 @@ const JARVIS_WORKER_URL = 'https://jarvis-portfolio.antoniojmoraissalvador.worke
   let etapa = 'nome'; // 'nome' (ainda não perguntou) | 'aguarda-nome' | 'aguarda-contato' | 'ok'
   let pergunta = '';
   let nomeVisitante = '';
+  // shortcut: adivinha pelo fim do 1º nome (Maria -> guria, João -> guri); na dúvida usa "tchê", que serve a todos.
+  const trata = () => {
+    const fim = nomeVisitante.trim().split(/\s+/)[0].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').slice(-1);
+    return fim === 'a' ? 'guria' : fim === 'o' ? 'guri' : 'tchê';
+  };
 
   function receber(text) {
     if (etapa === 'ok') {
@@ -2244,11 +2249,11 @@ const JARVIS_WORKER_URL = 'https://jarvis-portfolio.antoniojmoraissalvador.worke
         logEv(`informou o celular: ${sessao.tel}`);
       }
       if (!sessao.tel && !sessao.email) {
-        addMsg('bot', 'Bah, não peguei nem o celular nem o e-mail. Manda os dois assim, ó: (51) 99999-8888 e nome@exemplo.com');
+        addMsg('bot', `Bah, ${trata()}, não peguei nem o celular nem o e-mail. Manda os dois assim, ó: (51) 99999-8888 e nome@exemplo.com`);
       } else if (!sessao.tel) {
-        addMsg('bot', 'Tri, o e-mail tá anotado! Só falta teu celular com DDD, tipo (51) 99999-8888.');
+        addMsg('bot', `Bah, ${trata()}, o e-mail tá anotado! Agora só falta teu celular com DDD, tipo (51) 99999-8888.`);
       } else if (!sessao.email) {
-        addMsg('bot', 'Beleza, o celular tá anotado! Agora só falta um e-mail, tipo nome@exemplo.com.');
+        addMsg('bot', `Bah, ${trata()}, o celular tá anotado! Agora só falta um e-mail, tipo nome@exemplo.com.`);
       } else {
         etapa = 'ok';
         addMsg('bot', `Tri legal, ${nomeVisitante}! Agora sim, bora pra tua pergunta.`);
