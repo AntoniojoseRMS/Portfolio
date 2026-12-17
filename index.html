@@ -2235,7 +2235,7 @@ const JARVIS_WORKER_URL = 'https://jarvis-portfolio.antoniojmoraissalvador.worke
       sessao.nome = nomeVisitante;
       logEv(`informou o nome: ${nomeVisitante}`);
       etapa = 'aguarda-contato';
-      addMsg('bot', `Iaí, ${nomeVisitante}! Pra não ficarmos como totais desconhecidos — eu, tu e o António —, me informa teu celular com DDD e um e-mail, tchê!`);
+      addMsg('bot', `Tchê, ${nomeVisitante}! Pra não ficarmos como totais desconhecidos — eu, tu e o António —, me informa teu celular com DDD e um e-mail!`);
     } else {
       // Aceita os dois juntos ("(51) 99999-8888 e joao@x.com") ou um de cada vez.
       const email = (text.match(/[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+/) || [''])[0].slice(0, 100);
