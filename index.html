@@ -834,7 +834,7 @@
     #jv-leave-msg:hover { background: rgba(0,229,255,.12); }
 
     /* Recado modal */
-    #rc-nome, #rc-tel, #rc-msg {
+    #rc-nome, #rc-email, #rc-tel, #rc-msg {
       width: 100%;
       background: rgba(0,255,136,.025);
       border: 1px solid rgba(0,255,136,.15);
@@ -847,7 +847,7 @@
       margin-bottom: 10px;
     }
     #rc-msg { min-height: 90px; resize: vertical; }
-    #rc-nome:focus, #rc-tel:focus, #rc-msg:focus { border-color: rgba(0,255,136,.4); }
+    #rc-nome:focus, #rc-email:focus, #rc-tel:focus, #rc-msg:focus { border-color: rgba(0,255,136,.4); }
     #rc-send {
       width: 100%;
       background: var(--g);
@@ -1457,7 +1457,8 @@
     <button class="mc" onclick="closeM('recado')">✕</button>
     <div class="mt">// Deixar recado para o António //</div>
     <input id="rc-nome" type="text" placeholder="Seu nome (obrigatório)" maxlength="60" required/>
-    <input id="rc-tel" type="tel" inputmode="tel" placeholder="Seu telefone com DDD (opcional)" maxlength="20"/>
+    <input id="rc-email" type="email" inputmode="email" autocomplete="email" placeholder="Seu e-mail (obrigatório)" maxlength="100" required/>
+    <input id="rc-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Seu celular com DDD (obrigatório)" maxlength="20" required/>
     <textarea id="rc-msg" placeholder="Escreva sua mensagem..." maxlength="600"></textarea>
     <button id="rc-send" onclick="sendRecado()">Enviar recado</button>
     <div id="rc-status"></div>
@@ -2088,6 +2089,8 @@ window.openM = function(id) {
 /* ── CONFIG COMPARTILHADA (ntfy.sh) ── */
 const NTFY_TOPIC = 'antonio-portfolio-d82271601989';
 const NTFY_URL = 'https://ntfy.sh/' + NTFY_TOPIC;
+// Worker do Cloudflare: responde ao JARVIS e reencaminha recados para o Telegram.
+const JARVIS_WORKER_URL = 'https://jarvis-portfolio.antoniojmoraissalvador.workers.dev';
 
 /* ── NOTIFICAÇÃO DE ACESSO (ntfy.sh) ── */
 (function() {
@@ -2177,9 +2180,6 @@ const NTFY_URL = 'https://ntfy.sh/' + NTFY_TOPIC;
 
 /* ── JARVIS CHAT (via Cloudflare Worker + Claude API) ── */
 (function() {
-  // Substitua pela URL do seu Worker depois de publicá-lo no Cloudflare.
-  const JARVIS_WORKER_URL = 'https://jarvis-portfolio.antoniojmoraissalvador.workers.dev';
-
   const msgsEl = document.getElementById('jv-msgs');
   const formEl = document.getElementById('jv-form');
   const inputEl = document.getElementById('jv-input');
@@ -2304,7 +2304,7 @@ function enviarSessao() {
     ...linhas,
   ].join('\n');
   // Push (tópico público) leva só o resumo; o histórico completo, com nome e telefone, vai só no e-mail.
-  enviarAviso('Fim de acesso ao portfolio', nome, sessao.tel, msg,
+  enviarAviso('Fim de acesso ao portfolio', nome, '', sessao.tel, msg,
     `Visitante terminou o acesso: ${linhas.length} ações. Histórico completo no e-mail.`);
   sessao.entrada = new Date();
 }
@@ -2317,12 +2317,12 @@ document.addEventListener('click', (e) => {
 }, true);
 window.addEventListener('pagehide', enviarSessao); // shortcut: aba fechada no celular pode não disparar; o timer de 2 min cobre o resto
 
-/* ── ENVIAR RECADO (ntfy.sh push + Web3Forms e-mail) ── */
+/* ── ENVIAR RECADO (ntfy.sh push + Web3Forms e-mail + Telegram via Worker) ── */
 const WEB3FORMS_ACCESS_KEY = '684d98ec-3e75-41e4-9506-620910ec0f89';
 
-// Avisa o António por push (ntfy) e e-mail (Web3Forms); devolve [push, e-mail] do allSettled.
+// Avisa o António por push (ntfy), e-mail (Web3Forms) e Telegram (Worker); devolve [push, e-mail, telegram] do allSettled.
 // pushBody vai para um tópico público: nunca incluir nome, telefone ou mensagem.
-function enviarAviso(titulo, nome, tel, msg, pushBody) {
+function enviarAviso(titulo, nome, email, tel, msg, pushBody) {
   const hora = new Date().toLocaleString('pt-BR');
   return Promise.allSettled([
     fetch(NTFY_URL, {
@@ -2341,11 +2341,19 @@ function enviarAviso(titulo, nome, tel, msg, pushBody) {
             access_key: WEB3FORMS_ACCESS_KEY,
             subject: titulo,
             from_name: nome,
+            ...(email && { email }), // no Web3Forms, "email" vira o reply-to; vazio poderia ser rejeitado
             telefone: tel,
             message: msg,
             hora,
           }),
         }),
+    fetch(JARVIS_WORKER_URL, {
+      method: 'POST',
+      keepalive: true,
+      // text/plain evita o preflight CORS, que o keepalive não suporta em todos os navegadores
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ recado: { titulo, nome, email, tel, msg, hora } }),
+    }),
   ]);
 }
 
@@ -2356,10 +2364,14 @@ async function sendRecado() {
   const btnEl = document.getElementById('rc-send');
 
   const nome = nomeEl.value.trim();
+  const email = document.getElementById('rc-email').value.trim();
   const tel = document.getElementById('rc-tel').value.trim();
   const msg = msgEl.value.trim();
+  const digitos = tel.replace(/\D/g, '').length; // DDD + número = 10 ou 11; com +55 = 12 ou 13
 
   const erro = !nome ? 'Preencha o seu nome.'
+    : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? 'Preencha um e-mail válido.'
+    : digitos < 10 || digitos > 13 ? 'Preencha o celular com DDD.'
     : !msg ? 'Escreva uma mensagem antes de enviar.'
     : '';
   if (erro) {
@@ -2373,13 +2385,12 @@ async function sendRecado() {
   statusEl.style.color = 'var(--td)';
 
   logEv(`enviou um recado: ${msg}`);
-  const results = await enviarAviso('Novo recado de visitante', nome, tel, msg,
+  const results = await enviarAviso('Novo recado de visitante', nome, email, tel, msg,
     'Novo recado recebido. Conteúdo no e-mail.');
 
-  // O recado só segue por e-mail, por isso é o e-mail que decide o sucesso.
-  const emailOk = results[1].status === 'fulfilled' && results[1].value.ok;
-
-  if (emailOk) {
+  // O conteúdo segue por e-mail e Telegram: basta um dos dois chegar.
+  const ok = (r) => r.status === 'fulfilled' && r.value.ok;
+  if (ok(results[1]) || ok(results[2])) {
     statusEl.textContent = 'Recado enviado! Obrigado.';
     statusEl.style.color = 'var(--g)';
     msgEl.value = '';
