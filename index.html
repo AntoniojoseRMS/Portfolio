@@ -2089,6 +2089,10 @@ window.openM = function(id) {
 /* ── CONFIG COMPARTILHADA (ntfy.sh) ── */
 const NTFY_TOPIC = 'antonio-portfolio-d82271601989';
 const NTFY_URL = 'https://ntfy.sh/' + NTFY_TOPIC;
+// Contacto obrigatório (JARVIS e recados): celular com DDD (10-11 dígitos; com +55, 12-13) e e-mail.
+const celularValido = (t) => { const n = t.replace(/\D/g, '').length; return n >= 10 && n <= 13; };
+const emailValido = (t) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t);
+
 // Worker do Cloudflare: responde ao JARVIS e reencaminha recados para o Telegram.
 const JARVIS_WORKER_URL = 'https://jarvis-portfolio.antoniojmoraissalvador.workers.dev';
 
@@ -2204,10 +2208,16 @@ const JARVIS_WORKER_URL = 'https://jarvis-portfolio.antoniojmoraissalvador.worke
     chipsEl.querySelectorAll('.jv-chip').forEach((c) => { c.disabled = busy; });
   }
 
-  // Identificação antes da 1ª resposta: nome -> telefone (opcional) -> responde a pergunta guardada.
-  let etapa = 'nome'; // 'nome' (ainda não perguntou) | 'aguarda-nome' | 'aguarda-tel' | 'ok'
+  // Identificação antes da 1ª resposta, em tom gaúcho: nome -> celular + e-mail (obrigatórios,
+  // na mesma mensagem ou em separado) -> responde a pergunta guardada.
+  let etapa = 'nome'; // 'nome' (ainda não perguntou) | 'aguarda-nome' | 'aguarda-contato' | 'ok'
   let pergunta = '';
   let nomeVisitante = '';
+  // shortcut: adivinha pelo fim do 1º nome (Maria -> guria, João -> guri); na dúvida usa "tchê", que serve a todos.
+  const trata = () => {
+    const fim = nomeVisitante.trim().split(/\s+/)[0].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').slice(-1);
+    return fim === 'a' ? 'guria' : fim === 'o' ? 'guri' : 'tchê';
+  };
 
   function receber(text) {
     if (etapa === 'ok') {
@@ -2219,21 +2229,36 @@ const JARVIS_WORKER_URL = 'https://jarvis-portfolio.antoniojmoraissalvador.worke
       pergunta = text;
       logEv(`perguntou ao JARVIS: ${text}`);
       etapa = 'aguarda-nome';
-      addMsg('bot', 'Antes de responder, preciso saber com quem estou falando. Qual é o seu nome?');
+      addMsg('bot', 'Bah, antes de te responder, me conta: com quem eu tô falando? Qual é o teu nome?');
     } else if (etapa === 'aguarda-nome') {
       nomeVisitante = text.slice(0, 60);
       sessao.nome = nomeVisitante;
       logEv(`informou o nome: ${nomeVisitante}`);
-      etapa = 'aguarda-tel';
-      addMsg('bot', `Prazer, ${nomeVisitante}! Se quiser que o António retorne, deixe o seu telefone com DDD — ou escreva "pular".`);
+      etapa = 'aguarda-contato';
+      addMsg('bot', `Iaí, ${nomeVisitante}! Pra não ficarmos como totais desconhecidos — eu, tu e o António —, me informa teu celular com DDD e um e-mail, tchê!`);
     } else {
-      etapa = 'ok';
-      // Telefone é opcional: só guarda se parecer um número (10+ dígitos).
-      if (text.replace(/\D/g, '').length >= 10) {
-        sessao.tel = text.slice(0, 20);
-        logEv(`informou o telefone: ${sessao.tel}`);
+      // Aceita os dois juntos ("(51) 99999-8888 e joao@x.com") ou um de cada vez.
+      const email = (text.match(/[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+/) || [''])[0].slice(0, 100);
+      const tel = (text.replace(email, '').match(/[+(\d][\d\s().-]*\d/) || [''])[0].slice(0, 20);
+      if (email && emailValido(email) && !sessao.email) {
+        sessao.email = email;
+        logEv(`informou o e-mail: ${email}`);
       }
-      ask(pergunta, true);
+      if (celularValido(tel) && !sessao.tel) {
+        sessao.tel = tel;
+        logEv(`informou o celular: ${sessao.tel}`);
+      }
+      if (!sessao.tel && !sessao.email) {
+        addMsg('bot', `Bah, ${trata()}, não peguei nem o celular nem o e-mail. Manda os dois assim, ó: (51) 99999-8888 e nome@exemplo.com`);
+      } else if (!sessao.tel) {
+        addMsg('bot', `Bah, ${trata()}, o e-mail tá anotado! Agora só falta teu celular com DDD, tipo (51) 99999-8888.`);
+      } else if (!sessao.email) {
+        addMsg('bot', `Bah, ${trata()}, o celular tá anotado! Agora só falta um e-mail, tipo nome@exemplo.com.`);
+      } else {
+        etapa = 'ok';
+        addMsg('bot', `Tri legal, ${nomeVisitante}! Agora sim, bora pra tua pergunta.`);
+        ask(pergunta, true);
+      }
     }
   }
 
@@ -2281,7 +2306,7 @@ const JARVIS_WORKER_URL = 'https://jarvis-portfolio.antoniojmoraissalvador.worke
 
 /* ── RESUMO DO ACESSO: enviado após 2 min sem interação (ou ao fechar a aba) ── */
 const IDLE_MS = 120000;
-const sessao = { eventos: [], entrada: new Date(), nome: '', tel: '' };
+const sessao = { eventos: [], entrada: new Date(), nome: '', email: '', tel: '' };
 let idleTimer;
 
 function logEv(txt) {
@@ -2304,7 +2329,7 @@ function enviarSessao() {
     ...linhas,
   ].join('\n');
   // Push (tópico público) leva só o resumo; o histórico completo, com nome e telefone, vai só no e-mail.
-  enviarAviso('Fim de acesso ao portfolio', nome, '', sessao.tel, msg,
+  enviarAviso('Fim de acesso ao portfolio', nome, sessao.email, sessao.tel, msg,
     `Visitante terminou o acesso: ${linhas.length} ações. Histórico completo no e-mail.`);
   sessao.entrada = new Date();
 }
@@ -2367,11 +2392,10 @@ async function sendRecado() {
   const email = document.getElementById('rc-email').value.trim();
   const tel = document.getElementById('rc-tel').value.trim();
   const msg = msgEl.value.trim();
-  const digitos = tel.replace(/\D/g, '').length; // DDD + número = 10 ou 11; com +55 = 12 ou 13
 
   const erro = !nome ? 'Preencha o seu nome.'
-    : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? 'Preencha um e-mail válido.'
-    : digitos < 10 || digitos > 13 ? 'Preencha o celular com DDD.'
+    : !emailValido(email) ? 'Preencha um e-mail válido.'
+    : !celularValido(tel) ? 'Preencha o celular com DDD.'
     : !msg ? 'Escreva uma mensagem antes de enviar.'
     : '';
   if (erro) {
