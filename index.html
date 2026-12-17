@@ -2208,8 +2208,9 @@ const JARVIS_WORKER_URL = 'https://jarvis-portfolio.antoniojmoraissalvador.worke
     chipsEl.querySelectorAll('.jv-chip').forEach((c) => { c.disabled = busy; });
   }
 
-  // Identificação antes da 1ª resposta: nome -> celular -> e-mail (todos obrigatórios) -> responde a pergunta guardada.
-  let etapa = 'nome'; // 'nome' (ainda não perguntou) | 'aguarda-nome' | 'aguarda-tel' | 'aguarda-email' | 'ok'
+  // Identificação antes da 1ª resposta, em tom gaúcho: nome -> celular + e-mail (obrigatórios,
+  // na mesma mensagem ou em separado) -> responde a pergunta guardada.
+  let etapa = 'nome'; // 'nome' (ainda não perguntou) | 'aguarda-nome' | 'aguarda-contato' | 'ok'
   let pergunta = '';
   let nomeVisitante = '';
 
@@ -2223,32 +2224,36 @@ const JARVIS_WORKER_URL = 'https://jarvis-portfolio.antoniojmoraissalvador.worke
       pergunta = text;
       logEv(`perguntou ao JARVIS: ${text}`);
       etapa = 'aguarda-nome';
-      addMsg('bot', 'Antes de responder, preciso saber com quem estou falando. Qual é o seu nome?');
+      addMsg('bot', 'Bah, antes de te responder, me conta: com quem eu tô falando? Qual é o teu nome?');
     } else if (etapa === 'aguarda-nome') {
       nomeVisitante = text.slice(0, 60);
       sessao.nome = nomeVisitante;
       logEv(`informou o nome: ${nomeVisitante}`);
-      etapa = 'aguarda-tel';
-      addMsg('bot', `Prazer, ${nomeVisitante}! Para continuar, informe o seu celular com DDD.`);
-    } else if (etapa === 'aguarda-tel') {
-      if (!celularValido(text)) {
-        addMsg('bot', 'Preciso de um celular válido com DDD para continuar. Ex.: (51) 99999-8888');
-        return;
-      }
-      sessao.tel = text.slice(0, 20);
-      logEv(`informou o celular: ${sessao.tel}`);
-      etapa = 'aguarda-email';
-      addMsg('bot', 'Obrigado! E qual é o seu e-mail?');
+      etapa = 'aguarda-contato';
+      addMsg('bot', `Iaí, ${nomeVisitante}! Pra não ficarmos como totais desconhecidos — eu, tu e o António —, me informa teu celular com DDD e um e-mail, tchê!`);
     } else {
-      const email = text.trim().slice(0, 100);
-      if (!emailValido(email)) {
-        addMsg('bot', 'Preciso de um e-mail válido para continuar. Ex.: nome@exemplo.com');
-        return;
+      // Aceita os dois juntos ("(51) 99999-8888 e joao@x.com") ou um de cada vez.
+      const email = (text.match(/[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+/) || [''])[0].slice(0, 100);
+      const tel = (text.replace(email, '').match(/[+(\d][\d\s().-]*\d/) || [''])[0].slice(0, 20);
+      if (email && emailValido(email) && !sessao.email) {
+        sessao.email = email;
+        logEv(`informou o e-mail: ${email}`);
       }
-      sessao.email = email;
-      logEv(`informou o e-mail: ${email}`);
-      etapa = 'ok';
-      ask(pergunta, true);
+      if (celularValido(tel) && !sessao.tel) {
+        sessao.tel = tel;
+        logEv(`informou o celular: ${sessao.tel}`);
+      }
+      if (!sessao.tel && !sessao.email) {
+        addMsg('bot', 'Bah, não peguei nem o celular nem o e-mail. Manda os dois assim, ó: (51) 99999-8888 e nome@exemplo.com');
+      } else if (!sessao.tel) {
+        addMsg('bot', 'Tri, o e-mail tá anotado! Só falta teu celular com DDD, tipo (51) 99999-8888.');
+      } else if (!sessao.email) {
+        addMsg('bot', 'Beleza, o celular tá anotado! Agora só falta um e-mail, tipo nome@exemplo.com.');
+      } else {
+        etapa = 'ok';
+        addMsg('bot', `Tri legal, ${nomeVisitante}! Agora sim, bora pra tua pergunta.`);
+        ask(pergunta, true);
+      }
     }
   }
 
