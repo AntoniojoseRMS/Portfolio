@@ -2235,7 +2235,7 @@ const JARVIS_WORKER_URL = 'https://jarvis-portfolio.antoniojmoraissalvador.worke
       sessao.nome = nomeVisitante;
       logEv(`informou o nome: ${nomeVisitante}`);
       etapa = 'aguarda-contato';
-      addMsg('bot', `Tchê, ${nomeVisitante}! Pra não ficarmos como totais desconhecidos — eu, tu e o António —, me passa teu celular com DDD e um e-mail, que daí a gente segue a prosa!`);
+      addMsg('bot', 'Tchê! Pra não ficarmos como totais desconhecidos — eu, tu e o António —, me passa teu celular com DDD e um e-mail, que daí a gente segue a prosa!');
     } else {
       // Aceita os dois juntos ("(51) 99999-8888 e joao@x.com") ou um de cada vez.
       const email = (text.match(/[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+/) || [''])[0].slice(0, 100);
@@ -2256,7 +2256,7 @@ const JARVIS_WORKER_URL = 'https://jarvis-portfolio.antoniojmoraissalvador.worke
         addMsg('bot', `Bah, ${trata()}, o celular tá anotado! Agora só falta um e-mail, tipo nome@exemplo.com.`);
       } else {
         etapa = 'ok';
-        addMsg('bot', `Feito, ${nomeVisitante}! Tri legal te conhecer. Agora sim, bora pra tua pergunta.`);
+        addMsg('bot', 'Feito, tchê! Tri legal te conhecer. Agora sim, bora pra tua pergunta.');
         ask(pergunta, true);
       }
     }
