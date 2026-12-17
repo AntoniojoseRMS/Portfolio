@@ -2235,7 +2235,7 @@ const JARVIS_WORKER_URL = 'https://jarvis-portfolio.antoniojmoraissalvador.worke
       sessao.nome = nomeVisitante;
       logEv(`informou o nome: ${nomeVisitante}`);
       etapa = 'aguarda-contato';
-      addMsg('bot', 'Tchê! Pra não ficarmos como totais desconhecidos — eu, tu e o António —, me passa teu celular com DDD e um e-mail, que daí a gente segue a prosa!');
+      addMsg('bot', 'Tchê! Pra não ficarmos como totais desconhecidos — eu, tu e o António —, me passa teu número de celular com DDD e um e-mail, que daí a gente segue a prosa!');
     } else {
       // Aceita os dois juntos ("(51) 99999-8888 e joao@x.com") ou um de cada vez.
       const email = (text.match(/[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+/) || [''])[0].slice(0, 100);
@@ -2249,14 +2249,14 @@ const JARVIS_WORKER_URL = 'https://jarvis-portfolio.antoniojmoraissalvador.worke
         logEv(`informou o celular: ${sessao.tel}`);
       }
       if (!sessao.tel && !sessao.email) {
-        addMsg('bot', `Capaz, ${trata()}! Não peguei nem o celular nem o e-mail. Manda os dois assim, ó: (51) 99999-8888 e nome@exemplo.com`);
+        addMsg('bot', 'Tchê! Está faltando tu informar teu e-mail e número do celular.');
       } else if (!sessao.tel) {
         addMsg('bot', `Tri, o e-mail tá anotado! Agora só falta teu celular com DDD, ${trata()}, tipo (51) 99999-8888.`);
       } else if (!sessao.email) {
         addMsg('bot', `Bah, ${trata()}, o celular tá anotado! Agora só falta um e-mail, tipo nome@exemplo.com.`);
       } else {
         etapa = 'ok';
-        addMsg('bot', 'Feito, tchê! Tri legal te conhecer. Agora sim, bora pra tua pergunta.');
+        addMsg('bot', 'Bah, tchê, o celular e o e-mail estão anotados!');
         ask(pergunta, true);
       }
     }
