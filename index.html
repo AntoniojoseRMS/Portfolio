@@ -1186,7 +1186,7 @@
   <div class="w-body">
     <p class="w-hello" id="w-hello"></p>
     <dl class="w-rows" id="w-rows"></dl>
-    <div class="w-foot">Detectado no seu navegador · o site avisa o António da visita, sem IP nem localização</div>
+    <div class="w-foot">Detectado no seu navegador · o site avisa o António da visita, com o estado e a operadora aproximados, sem o IP</div>
   </div>
 </div>
 
@@ -1964,7 +1964,7 @@ const EXTRA_PROJECTS = [
     name: 'JMJ Coreia 2027 — Peregrinação',
     desc: 'Painel de acompanhamento de pagamentos de peregrinos para a Jornada Mundial da Juventude Seul 2027. Gestão de carnês, parcelas e resumo geral por peregrino.',
     lang: 'JavaScript',
-    liveUrl: 'https://magical-puffpuff-94ea80.netlify.app',
+    liveUrl: 'https://jmjcoreiars.netlify.app/',
     ghUrl: null,
     badge: 'Netlify',
   },
@@ -2017,11 +2017,12 @@ const FEATURED = [
   { repo: 'Gerador-de-senhas', icon: 'key-outline', lang: 'HTML', name: 'Gerador de Senhas',
     desc: 'Senhas aleatórias com medidor de força em bits, geradas 100% localmente.' },
 ];
-document.getElementById('feat-list').innerHTML = FEATURED.map(p => buildProjCard({
+// Os projetos externos (JMJ) também abrem os destaques.
+document.getElementById('feat-list').innerHTML = [...EXTRA_PROJECTS, ...FEATURED.map(p => ({
   ...p,
   ghUrl: 'https://github.com/AntoniojoseRMS/' + p.repo,
   liveUrl: 'https://antoniojoserms.github.io/' + p.repo + '/',
-})).join('');
+}))].map(p => buildProjCard(p)).join('');
 
 // Uma só chamada à API, partilhada pelo contador do perfil e pela janela de projetos.
 let projPromise;
