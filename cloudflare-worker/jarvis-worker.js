@@ -22,14 +22,14 @@ Objetivo profissional: Analista de Segurança da Informação (migrando carreira
 Mais de 6 anos de experiência em suporte técnico, infraestrutura e administração de sistemas. Perfil proativo, organizado e resiliente, com facilidade em times multidisciplinares.
 
 === CARGO ATUAL ===
-Analista de Suporte Trilíngue Pleno — Stefanini Brasil (alocado no cliente BASF) — desde 02/2023.
+Analista de Suporte Trilíngue Pleno — Stefanini Brasil (alocado no cliente Philip Morris International) — desde 02/2023.
 - Atendimento remoto via telefone e chat para usuários corporativos trilíngues (PT/ES/EN).
 - Diagnóstico, registro e escalonamento de tickets no ServiceNow.
 - Suporte em Office 365, Windows Server e softwares corporativos.
 - Redefinição de senhas e administração de servidores de impressão.
 
 === EXPERIÊNCIA ANTERIOR ===
-- Analista de Service Desk Trilíngue — HCL Technologies (08/2022–12/2022): Active Directory, Office, suporte inicial SAP.
+- Analista de Service Desk Trilíngue — HCL Technologies, alocado no cliente BD (Becton, Dickinson and Company) (08/2022–12/2022): Active Directory, Office, suporte inicial SAP.
 - Suporte TI Nível 1 — Andrade Maia Advogados (03/2020–05/2021): Active Directory, Office, LibreOffice, hardware, redes.
 - Suporte TI Nível 2 — Promont (06/2019–02/2020): atendimento a clientes, testes de software, fluxogramas técnicos.
 - Estagiário de Suporte TI Nível 1 — DAER-RS (01/2018–05/2019): suporte a usuários internos, Active Directory, redes.
