@@ -924,12 +924,10 @@
     /* ── SCROLL REVEAL ── */
     .reveal {
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity .6s ease, transform .6s ease;
+      transition: opacity .6s ease;
     }
     .reveal.in-view {
       opacity: 1;
-      transform: translateY(0);
     }
 
     /* ── WELCOME CARD ── */
@@ -1069,6 +1067,13 @@
     /* iOS amplia a página ao focar campos com letra abaixo de 16px */
     @media (pointer: coarse) { input, textarea { font-size: 16px !important; } }
 
+    /* Menu fixo: no telemóvel desliza para o lado */
+    #nav { position: sticky; top: 8px; z-index: 30; display: flex; gap: 4px; margin-bottom: 14px; padding: 6px; overflow-x: auto; scrollbar-width: none; background: #111514; border: 1px solid var(--b); border-radius: 12px; }
+    #nav a { flex: 1 0 auto; text-align: center; padding: 9px 12px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--td); text-decoration: none; }
+    #nav a:hover { background: var(--s); color: var(--g); }
+    #nav a:focus-visible { outline: 2px solid var(--t); outline-offset: -2px; }
+    #bento > section { scroll-margin-top: 72px; }
+
     /* Experiência */
     #exp-list { list-style: none; display: grid; gap: 18px; }
     #exp-list li { border-left: 2px solid var(--b); padding-left: 16px; }
@@ -1106,6 +1111,10 @@
   <div id="boot-bar"><div id="boot-fill"></div></div>
   <button id="boot-skip" onclick="skipBoot()">[ESC] SKIP</button>
 </div>
+<script>
+  // Animação só na primeira visita; o catch cobre navegadores que bloqueiam o localStorage.
+  try { if (localStorage.getItem('visitou')) document.getElementById('boot').style.display = 'none'; localStorage.setItem('visitou', '1'); } catch {}
+</script>
 
 <!-- WELCOME CARD -->
 <div id="welcome">
@@ -1144,6 +1153,14 @@
       <span id="clk">--:--:--</span>
     </div>
   </div>
+
+  <nav id="nav" aria-label="Secções">
+    <a href="#p-exp">Experiência</a>
+    <a href="#p-proj">Projetos</a>
+    <a href="#p-certs">Certificações</a>
+    <a href="#p-edu">Formação</a>
+    <a href="#p-links">Contactos</a>
+  </nav>
 
   <main id="bento">
 
@@ -1593,7 +1610,8 @@ function skipBoot() {
 }
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-runBoot();
+if (document.getElementById('boot').style.display === 'none') setTimeout(skipBoot); // depois de o resto do script carregar
+else runBoot();
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && booting) skipBoot(); });
 
 /* ── DECODE / SCRAMBLE TEXT EFFECT (shared) ── */
