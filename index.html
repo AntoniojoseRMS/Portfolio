@@ -1045,7 +1045,7 @@
     #feat-list { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr)); }
     #feat-list .proj-card { margin: 0; display: flex; flex-direction: column; }
     #feat-list .proj-btns { margin-top: auto; padding-top: 11px; }
-    #proj-all {
+    .more-btn {
       margin-top: 12px;
       width: 100%;
       display: flex; align-items: center; justify-content: center; gap: 6px;
@@ -1060,7 +1060,11 @@
       cursor: pointer;
       transition: background .2s, border-color .2s, color .2s;
     }
-    #proj-all:hover { background: var(--s); border-color: var(--g); color: var(--g); }
+    .more-btn::-webkit-details-marker { display: none; }
+    .more-btn:focus-visible { outline: 2px solid var(--t); outline-offset: 3px; }
+    #cert-more[open] .more-btn { margin-bottom: 12px; }
+    #cert-more:not([open]) summary span:last-child, #cert-more[open] summary span:first-child { display: none; }
+    .more-btn:hover { background: var(--s); border-color: var(--g); color: var(--g); }
 
     /* iOS amplia a página ao focar campos com letra abaixo de 16px */
     @media (pointer: coarse) { input, textarea { font-size: 16px !important; } }
@@ -1083,7 +1087,7 @@
       #profile { grid-template-columns: minmax(0, 1fr) 280px; align-items: center; padding: 36px; }
       #tags { grid-column: 1 / -1; }
       #exp-list li { display: grid; grid-template-columns: 170px minmax(0, 1fr); }
-      .cert-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; padding-bottom: 0; }
+      .cert-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; padding-bottom: 0; }
       .edu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       /* o terminal fica ao lado dos contactos: ocupa a altura da linha e faz scroll */
       #to { flex: 1 1 0; min-height: 130px; max-height: none; }
@@ -1231,7 +1235,7 @@
   <section id="p-proj" class="panel reveal">
   <h2 class="sec">Projetos em destaque</h2>
   <div id="feat-list"></div>
-  <button id="proj-all" type="button" onclick="openM('proj')">Ver todos os projetos <ion-icon name="arrow-forward-outline"></ion-icon></button>
+  <button class="more-btn" type="button" onclick="openM('proj')">Ver todos os projetos <ion-icon name="arrow-forward-outline"></ion-icon></button>
   </section>
 
   <!-- CERTIFICAÇÕES -->
@@ -1239,20 +1243,11 @@
   <h2 class="sec">Certificações</h2>
   <div class="cert-grid">
     <div class="cc holo tilt">
-      <div class="cn">Perícia Digital, Investigação e Prevenção a Fraudes na Era da IA</div>
-      <div class="ci">IBSEC - Instituto Brasileiro de Cibersegurança</div>
-      <div class="cd">jul. 2026 · ID: 5de5e06d081280a1</div>
-      <a class="cl" href="https://certs.ibsec.com.br?cert_hash=5de5e06d081280a1" target="_blank" rel="noopener noreferrer">▸ VER CREDENCIAL</a>
-    </div>
-    <div class="cc holo tilt">
       <div class="cn">Analista SOC na Era da IA</div>
       <div class="ci">IBSEC - Instituto Brasileiro de Cibersegurança</div>
       <div class="cd">jul. 2026 · ID: 77aef6ff0ac2180c</div>
       <a class="cl" href="https://certs.ibsec.com.br?cert_hash=77aef6ff0ac2180c" target="_blank" rel="noopener noreferrer">▸ VER CREDENCIAL</a>
     </div>
-    <div class="cc holo tilt"><div class="cn">Nexthink Associate</div><div class="ci">Nexthink</div></div>
-    <div class="cc holo tilt"><div class="cn">IT Support Associate</div><div class="ci">Nexthink</div></div>
-    <div class="cc holo tilt"><div class="cn">IT Support Professional</div><div class="ci">Nexthink</div></div>
     <div class="cc holo tilt">
       <div class="cn">CRPO — Certified Ransomware Protection Officer</div>
       <div class="ci">ICTTF - United for Digital Resilience</div>
@@ -1266,21 +1261,35 @@
       <a class="cl" href="https://www.credly.com/badges/b3bd9674-3b27-4a63-b90f-cad1fb4c59a2/linked_in_profile" target="_blank" rel="noopener noreferrer">▸ VER CREDENCIAL</a>
     </div>
     <div class="cc holo tilt">
-      <div class="cn">Segurança em Linux</div>
-      <div class="ci">IBSEC - Instituto Brasileiro de Cibersegurança</div>
-      <div class="cd">fev. 2026</div>
-      <a class="cl" href="https://certs.ibsec.com.br?cert_hash=c9966ec4d0b375a0" target="_blank" rel="noopener noreferrer">▸ VER CREDENCIAL</a>
-    </div>
-    <div class="cc holo tilt">
       <div class="cn">Getting Started in Cybersecurity 3.0</div>
       <div class="ci">Fortinet</div>
       <div class="cd">fev. 2026</div>
       <a class="cl" href="https://www.credly.com/badges/13ec5088-ef79-4844-a36c-31bb2120385e/linked_in_profile" target="_blank" rel="noopener noreferrer">▸ VER CREDENCIAL</a>
     </div>
+  </div>
+  <details id="cert-more">
+    <summary class="more-btn"><span>Ver todas as certificações (12)</span><span>Mostrar menos</span></summary>
+    <div class="cert-grid">
+    <div class="cc holo tilt">
+      <div class="cn">Perícia Digital, Investigação e Prevenção a Fraudes na Era da IA</div>
+      <div class="ci">IBSEC - Instituto Brasileiro de Cibersegurança</div>
+      <div class="cd">jul. 2026 · ID: 5de5e06d081280a1</div>
+      <a class="cl" href="https://certs.ibsec.com.br?cert_hash=5de5e06d081280a1" target="_blank" rel="noopener noreferrer">▸ VER CREDENCIAL</a>
+    </div>
+    <div class="cc holo tilt"><div class="cn">Nexthink Associate</div><div class="ci">Nexthink</div></div>
+    <div class="cc holo tilt"><div class="cn">IT Support Associate</div><div class="ci">Nexthink</div></div>
+    <div class="cc holo tilt"><div class="cn">IT Support Professional</div><div class="ci">Nexthink</div></div>
+    <div class="cc holo tilt">
+      <div class="cn">Segurança em Linux</div>
+      <div class="ci">IBSEC - Instituto Brasileiro de Cibersegurança</div>
+      <div class="cd">fev. 2026</div>
+      <a class="cl" href="https://certs.ibsec.com.br?cert_hash=c9966ec4d0b375a0" target="_blank" rel="noopener noreferrer">▸ VER CREDENCIAL</a>
+    </div>
     <div class="cc holo tilt"><div class="cn">Introdução ao Sistema Operacional Linux</div><div class="ci">Udemy</div><div class="cd">jan. 2026</div></div>
     <div class="cc holo tilt"><div class="cn">Hacker Ético Profissional com Kali Linux v2023</div><div class="ci">Udemy</div><div class="cd">mai. 2023</div></div>
     <div class="cc holo tilt"><div class="cn">Redes TCP/IP</div><div class="ci">Udemy</div><div class="cd">mai. 2022</div></div>
-  </div>
+    </div>
+  </details>
   </section>
 
   <!-- FORMAÇÃO -->
