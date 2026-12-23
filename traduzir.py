@@ -24,7 +24,7 @@ T = [
   ('SUPORTE DE TI → CIBERSEGURANÇA', 'IT SUPPORT → CYBERSECURITY'),
   ('Mais de 6 anos em suporte técnico, infraestrutura e administração de sistemas, hoje com foco em cibersegurança. Atendimento em português, espanhol e inglês.', 'Over 6 years in technical support, infrastructure and systems administration, now focused on cybersecurity. Support in Portuguese, Spanish and English.'),
   ('>Falar comigo<', '>Contact me<'), ('>Ver projetos<', '>View projects<'),
-  ('Baixe o currículo do António aqui', "Download António’s CV (in Portuguese)"),
+  ('href="CV-Antonio-Salvador.pdf" download>Baixe o currículo do António aqui', 'href="CV-Antonio-Salvador-EN.pdf" download>Download António’s CV'),
   ('Foto de António Salvador', 'Photo of António Salvador'),
   ('>anos em TI<', '>years in IT<'), ('class="sl">projetos', 'class="sl">projects'), ('class="sl">certificações', 'class="sl">certifications'), ('class="sl">idiomas', 'class="sl">languages'),
   # experiência
