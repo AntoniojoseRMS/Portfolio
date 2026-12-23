@@ -28,21 +28,22 @@
       --gc: #00cc6a;
       --c:  #00e5ff;
       --r:  #ff4466;
-      --bg: #050d0a;
-      --s:  rgba(0,255,136,0.04);
+      --bg: #0a0d0c;
+      --s:  rgba(255,255,255,0.03);
       --sh: rgba(0,255,136,0.09);
-      --b:  rgba(0,255,136,0.15);
+      --b:  rgba(255,255,255,0.10);
       --bh: rgba(0,255,136,0.55);
-      --t:  #e0ffe8;
-      --td: rgba(224,255,232,0.66);
+      --t:  #e8eeeb;
+      --td: rgba(232,238,235,0.72);
       --mono: 'Share Tech Mono', monospace;
       --orb:  'Orbitron', sans-serif;
+      --sans: 'Inter', system-ui, sans-serif;
     }
 
     body {
       background: var(--bg);
       min-height: 100vh;
-      font-family: var(--mono);
+      font-family: var(--sans);
       color: var(--t);
       overflow-x: hidden;
     }
@@ -52,7 +53,7 @@
       position: fixed;
       inset: 0;
       z-index: 0;
-      opacity: 0.55;
+      opacity: 0.35;
       pointer-events: none;
       transition: opacity 0.6s;
     }
@@ -81,6 +82,7 @@
       align-items: flex-start;
       justify-content: center;
       padding: clamp(24px, 5vw, 60px);
+      font-family: var(--mono);
       font-size: 13px;
       color: var(--g);
       transition: opacity 0.5s;
@@ -89,7 +91,7 @@
     #boot-text { line-height: 1.9; white-space: pre-wrap; max-width: 560px; }
     #boot-bar { width: 280px; height: 2px; background: rgba(0,255,136,.15); margin-top: 18px; border-radius: 2px; overflow: hidden; }
     #boot-fill { height: 100%; width: 0%; background: var(--g); box-shadow: 0 0 10px var(--g); transition: width .08s; }
-    #boot-skip { margin-top: 18px; background: transparent; border: 1px solid rgba(0,255,136,.25); color: var(--td); font-family: var(--mono); font-size: 12px; padding: 4px 14px; cursor: pointer; border-radius: 3px; letter-spacing: 1px; }
+    #boot-skip { margin-top: 18px; background: transparent; border: 1px solid rgba(0,255,136,.25); color: var(--td); font-family: var(--mono); font-size: 13px; padding: 4px 14px; cursor: pointer; border-radius: 3px; letter-spacing: 1px; }
     #boot-skip:hover { border-color: var(--g); color: var(--g); }
 
     /* ── WRAPPER ── */
@@ -98,19 +100,21 @@
       z-index: 2;
       max-width: 620px;
       margin: 0 auto;
-      padding: 0 20px 70px;
+      padding: 0 20px 100px;
     }
 
     /* ── TOP BAR ── */
     #topbar {
+      font-family: var(--mono);
+      white-space: nowrap;
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 14px 0;
-      font-size: 11px;
+      font-size: 13px;
       letter-spacing: 2px;
-      color: var(--gc);
-      border-bottom: 1px solid rgba(0,255,136,.07);
+      color: var(--td);
+      border-bottom: 1px solid var(--b);
       margin-bottom: 44px;
     }
     .blink-dot {
@@ -126,7 +130,7 @@
     #topbar-r { display: flex; gap: 20px; align-items: center; }
 
     /* ── PROFILE ── */
-    #profile { text-align: center; margin-bottom: 44px; }
+    #hero-txt { min-width: 0; }
 
     /* Avatar */
     #av-wrap {
@@ -207,7 +211,8 @@
     /* ── GLITCH NAME ── */
     #gname {
       font-family: var(--orb);
-      font-size: clamp(20px, 5.6vw, 28px);
+      font-size: clamp(26px, 5.2vw, 48px);
+      line-height: 1.15;
       font-weight: 900;
       letter-spacing: 3px;
       color: #fff;
@@ -250,7 +255,8 @@
 
     /* ── TYPED ROLE ── */
     #role {
-      font-size: 13px;
+      font-family: var(--mono);
+      font-size: 16px;
       color: var(--g);
       margin-top: 8px;
       letter-spacing: 2px;
@@ -259,37 +265,17 @@
     #role::after { content: '█'; animation: bd .8s infinite; margin-left: 2px; color: var(--g); }
 
     /* ── STATS ── */
-    #stats {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      margin: 18px 0 14px;
-      font-size: 10px;
-      flex-wrap: wrap;
-    }
-    .stat { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 10px; background: rgba(0,255,136,.03); border: 1px solid rgba(0,255,136,.1); border-radius: 4px; }
-    .sl { font-size: 10px; color: var(--td); letter-spacing: 1px; }
-    .sv { font-size: 13px; }
-    .sv.g { color: var(--g); text-shadow: 0 0 8px var(--g); }
-    .sv.c { color: var(--c); text-shadow: 0 0 8px var(--c); }
+    #stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .stat { padding: 12px 14px; background: var(--s); border: 1px solid var(--b); border-radius: 8px; }
+    .sl { font-size: 13px; color: var(--td); }
+    .sv { font-size: 24px; font-weight: 600; }
 
     /* ── TAGS ── */
-    #tags { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin-top: 12px; }
-    .tag { font-size: 11px; color: var(--gc); background: rgba(0,255,136,.05); border: 1px solid rgba(0,255,136,.14); border-radius: 3px; padding: 3px 8px; letter-spacing: .8px; }
+    #tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-family: var(--mono); font-size: 13px; color: var(--td); background: var(--s); border: 1px solid var(--b); border-radius: 3px; padding: 3px 8px; letter-spacing: .8px; }
 
     /* ── SECTION LABEL ── */
-    .sec {
-      font-size: 11px;
-      letter-spacing: 3px;
-      color: rgba(0,255,136,.35);
-      margin: 0 0 14px;
-      font-weight: 400;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .sec::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(0,255,136,.18), transparent); }
+    .sec { font-size: 20px; font-weight: 600; color: var(--t); margin: 0 0 16px; }
 
     /* ── LINK ITEMS ── */
     .li {
@@ -297,8 +283,8 @@
       align-items: center;
       gap: 14px;
       padding: 13px 16px;
-      background: rgba(0,255,136,.025);
-      border: 1px solid rgba(0,255,136,.1);
+      background: var(--s);
+      border: 1px solid var(--b);
       border-radius: 6px;
       text-decoration: none;
       cursor: pointer;
@@ -343,8 +329,8 @@
     .li-ico {
       width: 38px; height: 38px;
       border-radius: 8px;
-      background: rgba(0,255,136,.07);
-      border: 1px solid rgba(0,255,136,.15);
+      background: var(--s);
+      border: 1px solid var(--b);
       display: flex; align-items: center; justify-content: center;
       font-size: 20px;
       color: var(--g);
@@ -367,7 +353,7 @@
       font-family: 'Inter', var(--mono);
     }
     .li-sub {
-      font-size: 12px;
+      font-size: 13px;
       color: var(--td);
       margin-top: 2px;
       white-space: nowrap;
@@ -387,20 +373,21 @@
     /* ── MINI TERMINAL ── */
     #term {
       margin-top: 8px;
-      border: 1px solid rgba(0,255,136,.18);
+      font-family: var(--mono);
+      border: 1px solid var(--b);
       border-radius: 8px;
       overflow: hidden;
       background: rgba(2,8,5,.95);
       box-shadow: 0 0 40px rgba(0,255,136,.04), inset 0 0 40px rgba(0,0,0,.4);
     }
     #th {
-      background: rgba(0,255,136,.07);
+      background: var(--s);
       border-bottom: 1px solid rgba(0,255,136,.12);
       padding: 8px 12px;
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 12px;
+      font-size: 13px;
       color: var(--td);
     }
     .td { width: 11px; height: 11px; border-radius: 50%; }
@@ -421,7 +408,7 @@
     .tl.ok { color: #28c941; }
     .tl.err { color: #ff5f57; }
     .tl.cy { color: var(--c); }
-    .tl.hd { color: var(--g); font-size: 11px; letter-spacing: 1px; }
+    .tl.hd { color: var(--g); font-size: 13px; letter-spacing: 1px; }
     #tir {
       display: flex;
       align-items: center;
@@ -457,7 +444,7 @@
     .mov.open { display: flex; }
     .mbox {
       background: #07100c;
-      border: 1px solid rgba(0,255,136,.22);
+      border: 1px solid var(--b);
       border-radius: 10px;
       width: 100%;
       max-width: 520px;
@@ -468,27 +455,27 @@
     }
     .mbox::-webkit-scrollbar { width: 3px; }
     .mbox::-webkit-scrollbar-thumb { background: rgba(0,255,136,.18); }
-    .mt { font-size: 12px; color: var(--g); text-align: center; margin-bottom: 18px; letter-spacing: 3px; text-transform: uppercase; }
-    .mc { position: absolute; top: 12px; right: 12px; background: transparent; border: 1px solid rgba(0,255,136,.18); border-radius: 4px; width: 26px; height: 26px; color: var(--td); font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .mt { font-size: 13px; color: var(--g); text-align: center; margin-bottom: 18px; letter-spacing: 3px; text-transform: uppercase; }
+    .mc { position: absolute; top: 12px; right: 12px; background: transparent; border: 1px solid var(--b); border-radius: 4px; width: 26px; height: 26px; color: var(--td); font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .mc:hover { border-color: var(--g); color: var(--g); }
-    .cc { background: rgba(0,255,136,.025); border: 1px solid rgba(0,255,136,.09); border-radius: 5px; padding: 11px 13px; margin-bottom: 7px; transition: border-color .2s; }
+    .cc { background: var(--s); border: 1px solid var(--b); border-radius: 5px; padding: 11px 13px; margin-bottom: 7px; transition: border-color .2s; }
     .cc:hover { border-color: rgba(0,255,136,.28); }
     .cc:last-child { margin-bottom: 0; }
     .cn { font-size: 14px; font-weight: 600; color: #fff; }
-    .ci { font-size: 12px; color: var(--gc); margin-top: 3px; }
-    .cd { font-size: 12px; color: var(--td); margin-top: 2px; }
-    .cl { display: inline-flex; align-items: center; gap: 4px; margin-top: 7px; font-size: 11px; color: var(--g) !important; text-decoration: none; border: 1px solid rgba(0,255,136,.22); padding: 2px 10px; border-radius: 3px; letter-spacing: .8px; transition: background .2s; }
+    .ci { font-size: 13px; color: var(--td); margin-top: 3px; }
+    .cd { font-size: 13px; color: var(--td); margin-top: 2px; }
+    .cl { display: inline-flex; align-items: center; gap: 4px; margin-top: 7px; font-size: 13px; color: var(--g) !important; text-decoration: none; border: 1px solid var(--b); padding: 2px 10px; border-radius: 3px; letter-spacing: .8px; transition: background .2s; }
     .cl:hover { background: rgba(0,255,136,.08); }
 
-    footer { text-align: center; margin-top: 42px; font-size: 11px; color: rgba(0,255,136,.45); letter-spacing: 2px; }
+    footer { text-align: center; margin-top: 42px; font-size: 13px; color: var(--td); letter-spacing: 1px; font-family: var(--mono); line-height: 1.7; }
 
     /* Glow radial overlay */
     #glow {
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(60% 50% at 12% 0%, rgba(0,255,136,.11), transparent 70%),
-        radial-gradient(50% 45% at 92% 8%, rgba(0,229,255,.10), transparent 70%),
+        radial-gradient(60% 50% at 12% 0%, rgba(0,255,136,.06), transparent 70%),
+        radial-gradient(50% 45% at 92% 8%, rgba(0,229,255,.05), transparent 70%),
         radial-gradient(55% 50% at 60% 100%, rgba(0,255,136,.05), transparent 70%);
       pointer-events: none;
       z-index: 0;
@@ -496,8 +483,8 @@
 
     /* ── PROJECT CARDS ── */
     .proj-card {
-      background: rgba(0,255,136,.025);
-      border: 1px solid rgba(0,255,136,.1);
+      background: var(--s);
+      border: 1px solid var(--b);
       border-radius: 7px;
       padding: 14px 15px;
       margin-bottom: 10px;
@@ -514,25 +501,25 @@
 
     .proj-meta { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
     .proj-lang {
-      font-size: 11px;
+      font-size: 13px;
       color: var(--gc);
-      background: rgba(0,255,136,.07);
-      border: 1px solid rgba(0,255,136,.15);
+      background: var(--s);
+      border: 1px solid var(--b);
       border-radius: 3px;
       padding: 2px 8px;
       letter-spacing: .5px;
     }
-    .proj-lang.html { color: #e34c26; border-color: rgba(227,76,38,.3); background: rgba(227,76,38,.07); }
+    .proj-lang.html { color: #ff8a66; border-color: rgba(227,76,38,.3); background: rgba(227,76,38,.07); }
     .proj-lang.js   { color: #f7df1e; border-color: rgba(247,223,30,.3); background: rgba(247,223,30,.07); }
-    .proj-lang.py   { color: #3572a5; border-color: rgba(53,114,165,.3); background: rgba(53,114,165,.07); }
-    .proj-lang.css  { color: #563d7c; border-color: rgba(86,61,124,.3); background: rgba(86,61,124,.07); }
+    .proj-lang.py   { color: #7ab3e0; border-color: rgba(53,114,165,.3); background: rgba(53,114,165,.07); }
+    .proj-lang.css  { color: #b79be0; border-color: rgba(86,61,124,.3); background: rgba(86,61,124,.07); }
 
     .proj-btns { display: flex; gap: 7px; margin-top: 11px; flex-wrap: wrap; }
     .proj-btn {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 12px;
+      font-size: 13px;
       font-family: var(--mono);
       letter-spacing: .5px;
       padding: 5px 12px;
@@ -549,23 +536,23 @@
     }
     .proj-btn.gh:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.25); }
     .proj-btn.live {
-      color: var(--bg);
-      background: var(--g);
-      font-weight: 600;
+      color: var(--g);
+      background: transparent;
+      border: 1px solid rgba(0,255,136,.4);
     }
-    .proj-btn.live:hover { background: #00e87a; }
+    .proj-btn.live:hover { background: rgba(0,255,136,.1); }
 
     .proj-card[hidden] { display: none; }
     #proj-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .pf { font: 11px var(--mono); color: var(--td); background: transparent; border: 1px solid rgba(0,255,136,.15); border-radius: 999px; padding: 4px 11px; cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
+    .pf { font: 13px var(--mono); color: var(--td); background: transparent; border: 1px solid var(--b); border-radius: 999px; padding: 4px 11px; cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
     .pf:hover { color: #fff; border-color: rgba(0,255,136,.35); }
     .pf[aria-pressed="true"] { color: #000; background: var(--g); border-color: var(--g); }
-    .proj-loading { text-align: center; padding: 30px; color: var(--td); font-size: 12px; }
+    .proj-loading { text-align: center; padding: 30px; color: var(--td); font-size: 13px; }
     .proj-loading::after { content: ''; animation: bd .8s infinite; display: inline-block; margin-left: 4px; color: var(--g); }
 
     /* ── FEATURED PROJECT BADGE ── */
     .feat-badge {
-      font-size: 9px;
+      font-size: 13px;
       font-family: var(--mono);
       letter-spacing: 1.5px;
       color: var(--bg);
@@ -584,7 +571,8 @@
 
     @media(max-width:500px) {
       .lf { display: none; }
-      #gname { font-size: 18px; letter-spacing: 2px; }
+      #gname { letter-spacing: 1px; }
+      .tb-x { display: none; }
     }
 
     /* ── JARVIS WIDGET ── */
@@ -685,7 +673,7 @@
       animation: scan 2.6s ease-in-out infinite;
     }
     #jv-name { font-size: 13px; font-weight: 600; color: var(--c); letter-spacing: 1.5px; }
-    #jv-status { font-size: 11px; color: var(--td); margin-top: 1px; }
+    #jv-status { font-size: 13px; color: var(--td); margin-top: 1px; }
     #jv-status .blink-dot { background: var(--c); box-shadow: 0 0 7px var(--c); }
     #jv-msgs {
       padding: 12px 14px;
@@ -749,7 +737,7 @@
     }
     .jv-chip {
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 13px;
       letter-spacing: .3px;
       color: var(--c);
       background: rgba(0,229,255,.06);
@@ -767,7 +755,7 @@
       align-items: center;
       gap: 7px;
       padding: 0 14px 8px;
-      font-size: 11px;
+      font-size: 13px;
       letter-spacing: .5px;
       color: var(--c);
     }
@@ -863,16 +851,10 @@
     }
     #rc-send:hover { background: #00e87a; }
     #rc-send:disabled { opacity: .5; cursor: default; }
-    #rc-status { font-size: 12px; margin-top: 8px; text-align: center; min-height: 14px; }
+    #rc-status { font-size: 13px; margin-top: 8px; text-align: center; min-height: 14px; }
 
     /* ── HUD FRAME (viewport-fixed) ── */
     @keyframes hud-pulse { 0%,100%{opacity:.35} 50%{opacity:.85} }
-    @keyframes hud-sweep {
-      0%   { transform: translateY(-100%); opacity: 0; }
-      5%   { opacity: .5; }
-      95%  { opacity: .5; }
-      100% { transform: translateY(100vh); opacity: 0; }
-    }
     .hud-corner {
       position: fixed;
       width: 22px; height: 22px;
@@ -885,35 +867,12 @@
     .hud-corner.tr { top: 14px; right: 14px; border-left: none; border-bottom: none; }
     .hud-corner.bl { bottom: 14px; left: 14px; border-right: none; border-top: none; }
     .hud-corner.br { bottom: 14px; right: 14px; border-left: none; border-top: none; }
-    #hud-sweep {
-      position: fixed;
-      left: 0; right: 0; top: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, rgba(0,255,136,.6), transparent);
-      box-shadow: 0 0 12px rgba(0,255,136,.5);
-      z-index: 499;
-      pointer-events: none;
-      animation: hud-sweep 9s linear infinite;
-    }
     @media (max-width: 600px) {
       .hud-corner { width: 14px; height: 14px; }
       .hud-corner.tl, .hud-corner.tr { top: 8px; }
       .hud-corner.bl, .hud-corner.br { bottom: 8px; }
       .hud-corner.tl, .hud-corner.bl { left: 8px; }
       .hud-corner.tr, .hud-corner.br { right: 8px; }
-    }
-
-    /* ── HOLOGRAPHIC SECTION LABELS ── */
-    @keyframes holo-shift { to { background-position: -200% center; } }
-    .sec span {
-      background: linear-gradient(90deg, var(--g), var(--c), var(--g));
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent;
-      animation: holo-shift 5s linear infinite;
-      white-space: nowrap;
     }
 
     /* ── GLASSMORPHISM PANELS ── */
@@ -997,11 +956,11 @@
     /* ── WELCOME CARD ── */
     #welcome {
       position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translate(-50%, 14px);
+      bottom: 84px;
+      left: 20px;
+      transform: translateY(14px);
       z-index: 40;
-      width: min(92vw, 380px);
+      width: min(380px, calc(100vw - 40px));
       background: var(--bg);
       border: 1px solid var(--b);
       border-radius: 8px;
@@ -1012,7 +971,7 @@
     }
     #welcome.show {
       opacity: 1;
-      transform: translate(-50%, 0);
+      transform: none;
       pointer-events: auto;
     }
     #welcome .w-top {
@@ -1021,7 +980,7 @@
       justify-content: space-between;
       padding: 8px 12px;
       border-bottom: 1px solid var(--b);
-      font-size: 11px;
+      font-size: 13px;
       letter-spacing: 1.5px;
       color: var(--gc);
     }
@@ -1030,58 +989,49 @@
       border: none;
       color: var(--td);
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: 13px;
       cursor: pointer;
       padding: 2px 6px;
       border-radius: 3px;
     }
     #welcome .w-close:hover { color: var(--r); }
-    #welcome .w-body { padding: 16px 16px 14px; }
-    #welcome .w-hello {
-      font-size: 14px;
-      color: var(--g);
-      margin: 0 0 12px;
-      letter-spacing: 0.4px;
-    }
-    #welcome .w-rows {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      row-gap: 6px;
-      column-gap: 12px;
-      font-size: 12.5px;
-    }
-    #welcome .w-rows dt { color: var(--td); white-space: nowrap; }
-    #welcome .w-rows dd { margin: 0; color: var(--t); }
-    #welcome .w-foot {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--b);
-      font-size: 11px;
-      color: var(--td);
-      line-height: 1.5;
-    }
+    #welcome .w-body { padding: 12px 14px; }
+    #welcome .w-foot { font-size: 13px; color: var(--td); line-height: 1.5; }
     @media (prefers-reduced-motion: reduce) {
       #welcome { transition: none; }
     }
 
-    /* ── BENTO: uma coluna no telemóvel, 2 no tablet, 4 no desktop ── */
+    /* ── BENTO: uma coluna no telemóvel, 2 a partir do tablet ── */
     #wrap { max-width: 660px; }
     #topbar { margin-bottom: 20px; }
     #bento { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
     #bento > * { min-width: 0; margin: 0; }
     .panel {
-      background: linear-gradient(180deg, rgba(0,255,136,.04), rgba(2,8,5,.7));
+      background: rgba(17,21,20,.86);
       border: 1px solid var(--b);
       border-radius: 14px;
       padding: 18px;
     }
-    /* 54px no topo: os anéis do avatar saem 34px para fora dele */
-    #profile { padding-top: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    #stats { display: grid; grid-template-columns: repeat(2, 1fr); width: 100%; }
+    #profile { display: grid; gap: 24px; padding: 28px 20px; }
+    /* 34px de folga: os anéis do avatar saem para fora dele */
+    #profile #av-wrap { margin: 34px auto 44px; }
+    #hero-lead { font-size: 17px; line-height: 1.6; color: var(--td); max-width: 56ch; margin: 6px 0 20px; }
+    #hero-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; font: 600 15px var(--sans); padding: 12px 20px; border-radius: 8px; border: 1px solid var(--b); background: transparent; color: var(--t); text-decoration: none; cursor: pointer; transition: background .2s, border-color .2s; }
+    .btn:hover { border-color: var(--g); }
+    .btn.main { background: var(--g); border-color: var(--g); color: #04140c; }
+    .btn.main:hover { background: #00e87a; }
+    .btn:focus-visible, #jv-open:focus-visible { outline: 2px solid var(--t); outline-offset: 3px; }
     #tin { min-width: 0; } /* sem isto o campo empurra o terminal para fora do ecrã no telemóvel */
     #role { min-height: 2.8em; } /* reserva duas linhas: o texto digitado não faz a grelha saltar */
-    #jarvis { display: flex; flex-direction: column; border-radius: 14px; }
-    #jv-msgs { flex: 1 1 auto; }
+    #jarvis { position: fixed; inset: auto 20px 84px auto; width: min(400px, calc(100vw - 40px)); height: min(600px, calc(100dvh - 110px)); margin: 0; color: var(--t); border-radius: 14px; }
+    #jarvis:popover-open { display: flex; flex-direction: column; }
+    #jv-close { margin-left: auto; width: 32px; height: 32px; background: transparent; border: 1px solid var(--b); border-radius: 6px; color: var(--t); cursor: pointer; }
+    #jv-open { position: fixed; right: 20px; bottom: 20px; z-index: 300; display: inline-flex; align-items: center; gap: 8px; font: 600 15px var(--sans); padding: 13px 18px; border-radius: 999px; border: 1px solid rgba(0,229,255,.45); background: #0c1a1e; color: var(--c); cursor: pointer; }
+    #jv-open:hover { background: #12262c; }
+    @media (max-width: 699px) { #jv-open { padding: 15px; font-size: 24px; } #jv-open span { display: none; } }
+    @supports not selector(:popover-open) { #jarvis, #jv-open { display: none; } }
+    #jv-msgs { flex: 1 1 0; min-height: 0; max-height: none; }
     #term { border-radius: 14px; display: flex; flex-direction: column; }
     #to { flex: 1 1 auto; }
     .li:last-child { margin-bottom: 0; }
@@ -1114,7 +1064,7 @@
     .holo:hover::after, .holo.tilt-active::after { opacity: 1; }
     .holo:hover { border-color: rgba(0,229,255,.45); box-shadow: 0 8px 30px -12px rgba(0,229,255,.35); }
 
-    #feat-list { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+    #feat-list { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr)); }
     #feat-list .proj-card { margin: 0; display: flex; flex-direction: column; }
     #feat-list .proj-btns { margin-top: auto; padding-top: 11px; }
     #proj-all {
@@ -1126,7 +1076,7 @@
       border-radius: 8px;
       color: var(--gc);
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 13px;
       letter-spacing: 1px;
       padding: 10px;
       cursor: pointer;
@@ -1137,34 +1087,32 @@
     /* iOS amplia a página ao focar campos com letra abaixo de 16px */
     @media (pointer: coarse) { input, textarea { font-size: 16px !important; } }
 
+    /* Experiência */
+    #exp-list { list-style: none; display: grid; gap: 18px; }
+    #exp-list li { border-left: 2px solid var(--b); padding-left: 16px; }
+    #exp-list li:first-child { border-color: var(--g); }
+    #exp-list .cn { font-size: 16px; }
+    #exp-list p { font-size: 15px; line-height: 1.55; color: var(--td); margin-top: 6px; }
+    .edu-grid { display: grid; gap: 10px; }
+    .edu-grid .cc { margin: 0; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
     @media (min-width: 700px) {
-      #wrap { max-width: 920px; }
-      #bento {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-template-areas: "profile links" "jarvis jarvis" "certs certs" "proj proj" "edu term";
-      }
-      #profile { grid-area: profile; }
-      #jarvis  { grid-area: jarvis; }
-      #p-links { grid-area: links; }
-      #p-certs { grid-area: certs; }
-      #p-proj  { grid-area: proj; }
-      #p-edu   { grid-area: edu; }
-      #term    { grid-area: term; }
+      #wrap { max-width: 1120px; }
+      #bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #bento > section:not(#p-links) { grid-column: 1 / -1; }
+      #profile { grid-template-columns: minmax(0, 1fr) 280px; align-items: center; padding: 36px; }
+      #tags { grid-column: 1 / -1; }
+      #exp-list li { display: grid; grid-template-columns: 170px minmax(0, 1fr); }
       .cert-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; padding-bottom: 0; }
-      /* o terminal fica ao lado da formação: ocupa a altura da linha e faz scroll */
+      .edu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      /* o terminal fica ao lado dos contactos: ocupa a altura da linha e faz scroll */
       #to { flex: 1 1 0; min-height: 130px; max-height: none; }
+      #welcome { bottom: 20px; }
     }
     @media (min-width: 1100px) {
-      #wrap { max-width: 1280px; }
-      #bento {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        grid-template-areas: "profile jarvis jarvis links" "certs certs certs certs" "proj proj proj proj" "edu edu term term";
-      }
       .cert-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      /* a conversa ocupa a altura da linha e faz scroll, em vez de esticar a grelha */
-      #jv-msgs { flex: 1 1 0; min-height: 180px; max-height: none; }
-      #welcome { left: auto; right: 28px; bottom: 28px; transform: translateY(14px); }
-      #welcome.show { transform: none; }
     }
   </style>
 </head>
@@ -1180,13 +1128,11 @@
 <!-- WELCOME CARD -->
 <div id="welcome">
   <div class="w-top">
-    <span>ACCESS_LOG.SYS</span>
+    <span>PRIVACIDADE</span>
     <button class="w-close" onclick="closeWelcome()">fechar ✕</button>
   </div>
   <div class="w-body">
-    <p class="w-hello" id="w-hello"></p>
-    <dl class="w-rows" id="w-rows"></dl>
-    <div class="w-foot">Detectado no seu navegador · o site avisa o António da visita, com o estado e a operadora aproximados, sem o IP</div>
+    <div class="w-foot">O site avisa o António da visita (estado, operadora e aparelho, sem o IP) e do que fizer aqui: cliques, comandos e perguntas ao JARVIS.</div>
   </div>
 </div>
 
@@ -1200,7 +1146,6 @@
 <span class="hud-corner tr"></span>
 <span class="hud-corner bl"></span>
 <span class="hud-corner br"></span>
-<div id="hud-sweep"></div>
 
 <!-- CUSTOM CURSOR -->
 <div id="cursor-glow"></div>
@@ -1211,7 +1156,7 @@
 
   <!-- TOPBAR -->
   <div id="topbar">
-    <span>SYS://PROFILE_v2.6 &nbsp;|&nbsp; SEC_SHELL</span>
+    <span>SYS://PROFILE_v2.6<span class="tb-x"> &nbsp;|&nbsp; SEC_SHELL</span></span>
     <div id="topbar-r">
       <span><span class="blink-dot"></span>ONLINE</span>
       <span id="clk">--:--:--</span>
@@ -1222,33 +1167,29 @@
 
   <!-- PROFILE -->
   <section id="profile" class="panel reveal">
-    <div id="av-wrap">
+    <div id="hero-txt">
+    <h1 id="gname" data-t="ANTÓNIO SALVADOR">ANTÓNIO SALVADOR</h1>
+    <div id="role"></div>
+    <p id="hero-lead">Mais de 6 anos em suporte técnico, infraestrutura e administração de sistemas, hoje com foco em cibersegurança. Atendimento em português, espanhol e inglês.</p>
+    <div id="hero-cta">
+      <button class="btn main" type="button" onclick="openM('recado')">Falar comigo</button>
+      <a class="btn" href="#p-proj">Ver projetos</a>
+    </div>
+    </div>
+
+    <div id="hero-side">
+    <div id="av-wrap" aria-hidden="true">
       <div class="ring r3"></div>
       <div class="ring r2"></div>
       <div class="ring r1"></div>
       <div id="av">AS</div>
     </div>
-
-    <h1 id="gname" data-t="ANTÓNIO SALVADOR">ANTÓNIO SALVADOR</h1>
-    <div id="role"></div>
-
     <div id="stats">
-      <div class="stat">
-        <div class="sl">UPTIME</div>
-        <div class="sv c" id="uptime">00:00:00</div>
-      </div>
-      <div class="stat">
-        <div class="sl">PROJETOS</div>
-        <div class="sv g" id="st-proj">—</div>
-      </div>
-      <div class="stat">
-        <div class="sl">CERTIFICAÇÕES</div>
-        <div class="sv g" id="st-cert">0</div>
-      </div>
-      <div class="stat">
-        <div class="sl">ANOS DE ESTUDO</div>
-        <div class="sv g" id="st-anos">0</div>
-      </div>
+      <div class="stat"><div class="sv">6+</div><div class="sl">anos em TI</div></div>
+      <div class="stat"><div class="sv" id="st-proj">—</div><div class="sl">projetos</div></div>
+      <div class="stat"><div class="sv" id="st-cert">0</div><div class="sl">certificações</div></div>
+      <div class="stat"><div class="sv">3</div><div class="sl">idiomas</div></div>
+    </div>
     </div>
 
     <div id="tags">
@@ -1261,46 +1202,134 @@
     </div>
   </section>
 
-  <!-- JARVIS WIDGET -->
-    <div id="jarvis" class="reveal">
-      <span class="jv-corner tl"></span>
-      <span class="jv-corner tr"></span>
-      <span class="jv-corner bl"></span>
-      <span class="jv-corner br"></span>
-      <div id="jv-head">
-        <div id="jv-avatar-wrap">
-          <div class="jv-ring r2"></div>
-          <div class="jv-ring r1"></div>
-          <div id="jv-avatar">J</div>
-        </div>
-        <div>
-          <div id="jv-name">JARVIS</div>
-          <div id="jv-status"><span class="blink-dot"></span>Assistente virtual do António — online</div>
-        </div>
+  <!-- EXPERIÊNCIA -->
+  <section id="p-exp" class="panel reveal">
+  <h2 class="sec">Experiência</h2>
+  <ol id="exp-list">
+    <li>
+      <div class="cd">Fev 2023 – atual</div>
+      <div>
+        <div class="cn">Analista de Suporte Trilíngue Pleno</div>
+        <div class="ci">Stefanini Brasil · cliente BASF</div>
+        <p>Atendimento remoto a utilizadores corporativos em português, espanhol e inglês. Diagnóstico e escalonamento no ServiceNow, Office 365 e Windows Server.</p>
       </div>
-      <div id="jv-msgs">
-        <div class="jv-msg bot" id="jv-greeting">Bah, tchê! Eu sou o JARVIS, o assistente do António. Pergunta à vontade sobre a carreira dele, o cargo atual, as certificações, os idiomas ou a formação — ou deixa um recado pra ele.</div>
+    </li>
+    <li>
+      <div class="cd">Ago 2022 – Dez 2022</div>
+      <div>
+        <div class="cn">Analista de Service Desk Trilíngue</div>
+        <div class="ci">HCL Technologies</div>
+        <p>Active Directory, Office e suporte inicial SAP.</p>
       </div>
-      <div id="jv-suggestions">
-        <button class="jv-chip" type="button" data-q="Qual é o cargo atual dele?"><ion-icon name="briefcase-outline"></ion-icon> Cargo atual</button>
-        <button class="jv-chip" type="button" data-q="Quais certificações ele tem?"><ion-icon name="ribbon-outline"></ion-icon> Certificações</button>
-        <button class="jv-chip" type="button" data-q="Quais idiomas ele fala?"><ion-icon name="language-outline"></ion-icon> Idiomas</button>
-        <button class="jv-chip" type="button" data-q="Qual a formação acadêmica dele?"><ion-icon name="school-outline"></ion-icon> Formação</button>
+    </li>
+    <li>
+      <div class="cd">Mar 2020 – Mai 2021</div>
+      <div>
+        <div class="cn">Suporte de TI Nível 1</div>
+        <div class="ci">Andrade Maia Advogados</div>
+        <p>Active Directory, Office, LibreOffice, hardware e redes.</p>
       </div>
-      <div id="jv-typing" style="display:none;">
-        <span class="jv-dots"><span></span><span></span><span></span></span>
-        JARVIS ESTÁ PROCESSANDO
+    </li>
+    <li>
+      <div class="cd">Jun 2019 – Fev 2020</div>
+      <div>
+        <div class="cn">Suporte de TI Nível 2</div>
+        <div class="ci">Promont</div>
+        <p>Atendimento a clientes, testes de software e fluxogramas técnicos.</p>
       </div>
-      <form id="jv-form">
-        <input id="jv-input" type="text" placeholder="Pergunte algo ao JARVIS..." autocomplete="off" maxlength="300"/>
-        <button type="submit" id="jv-send">➤</button>
-      </form>
-      <button id="jv-leave-msg" type="button" onclick="openM('recado')"><ion-icon name="paper-plane-outline"></ion-icon> Deixar recado para o António</button>
+    </li>
+    <li>
+      <div class="cd">Jan 2018 – Mai 2019</div>
+      <div>
+        <div class="cn">Estagiário de Suporte de TI</div>
+        <div class="ci">DAER-RS</div>
+        <p>Suporte a utilizadores internos, Active Directory e redes.</p>
+      </div>
+    </li>
+  </ol>
+  </section>
+
+  <!-- PROJETOS -->
+  <section id="p-proj" class="panel reveal">
+  <h2 class="sec">Projetos em destaque</h2>
+  <div id="feat-list"></div>
+  <button id="proj-all" type="button" onclick="openM('proj')">Ver todos os projetos <ion-icon name="arrow-forward-outline"></ion-icon></button>
+  </section>
+
+  <!-- CERTIFICAÇÕES -->
+  <section id="p-certs" class="panel reveal">
+  <h2 class="sec">Certificações</h2>
+  <div class="cert-grid">
+    <div class="cc holo tilt">
+      <div class="cn">Perícia Digital, Investigação e Prevenção a Fraudes na Era da IA</div>
+      <div class="ci">IBSEC - Instituto Brasileiro de Cibersegurança</div>
+      <div class="cd">jul. 2026 · ID: 5de5e06d081280a1</div>
+      <a class="cl" href="https://certs.ibsec.com.br?cert_hash=5de5e06d081280a1" target="_blank" rel="noopener noreferrer">▸ VER CREDENCIAL</a>
     </div>
+    <div class="cc holo tilt">
+      <div class="cn">Analista SOC na Era da IA</div>
+      <div class="ci">IBSEC - Instituto Brasileiro de Cibersegurança</div>
+      <div class="cd">jul. 2026 · ID: 77aef6ff0ac2180c</div>
+      <a class="cl" href="https://certs.ibsec.com.br?cert_hash=77aef6ff0ac2180c" target="_blank" rel="noopener noreferrer">▸ VER CREDENCIAL</a>
+    </div>
+    <div class="cc holo tilt"><div class="cn">Nexthink Associate</div><div class="ci">Nexthink</div></div>
+    <div class="cc holo tilt"><div class="cn">IT Support Associate</div><div class="ci">Nexthink</div></div>
+    <div class="cc holo tilt"><div class="cn">IT Support Professional</div><div class="ci">Nexthink</div></div>
+    <div class="cc holo tilt">
+      <div class="cn">CRPO — Certified Ransomware Protection Officer</div>
+      <div class="ci">ICTTF - United for Digital Resilience</div>
+      <div class="cd">fev. 2026 · ID: 64d63660ac9488bbf50f3e76</div>
+      <a class="cl" href="https://mycourse.app/cuewiFxSN4aozzbr1" target="_blank" rel="noopener noreferrer">▸ VER CREDENCIAL</a>
+    </div>
+    <div class="cc holo tilt">
+      <div class="cn">Introduction to Cybersecurity</div>
+      <div class="ci">Cisco</div>
+      <div class="cd">fev. 2026</div>
+      <a class="cl" href="https://www.credly.com/badges/b3bd9674-3b27-4a63-b90f-cad1fb4c59a2/linked_in_profile" target="_blank" rel="noopener noreferrer">▸ VER CREDENCIAL</a>
+    </div>
+    <div class="cc holo tilt">
+      <div class="cn">Segurança em Linux</div>
+      <div class="ci">IBSEC - Instituto Brasileiro de Cibersegurança</div>
+      <div class="cd">fev. 2026</div>
+      <a class="cl" href="https://certs.ibsec.com.br?cert_hash=c9966ec4d0b375a0" target="_blank" rel="noopener noreferrer">▸ VER CREDENCIAL</a>
+    </div>
+    <div class="cc holo tilt">
+      <div class="cn">Getting Started in Cybersecurity 3.0</div>
+      <div class="ci">Fortinet</div>
+      <div class="cd">fev. 2026</div>
+      <a class="cl" href="https://www.credly.com/badges/13ec5088-ef79-4844-a36c-31bb2120385e/linked_in_profile" target="_blank" rel="noopener noreferrer">▸ VER CREDENCIAL</a>
+    </div>
+    <div class="cc holo tilt"><div class="cn">Introdução ao Sistema Operacional Linux</div><div class="ci">Udemy</div><div class="cd">jan. 2026</div></div>
+    <div class="cc holo tilt"><div class="cn">Hacker Ético Profissional com Kali Linux v2023</div><div class="ci">Udemy</div><div class="cd">mai. 2023</div></div>
+    <div class="cc holo tilt"><div class="cn">Redes TCP/IP</div><div class="ci">Udemy</div><div class="cd">mai. 2022</div></div>
+  </div>
+  </section>
+
+  <!-- FORMAÇÃO -->
+  <section id="p-edu" class="panel reveal">
+  <h2 class="sec">Formação académica</h2>
+  <div class="edu-grid">
+    <div class="cc holo tilt">
+      <div class="cn">MBA em Cybersecurity e Cybercrimes</div>
+      <div class="ci">Anhanguera Educacional</div>
+      <div class="cd">Jul 2023 – Mai 2024 · Pós-graduação · Concluído</div>
+    </div>
+    <div class="cc holo tilt">
+      <div class="cn">Graphic Design</div>
+      <div class="ci">Anhanguera Educacional</div>
+      <div class="cd">Nov 2023 – Mar 2024 · Pós-graduação · Concluído</div>
+    </div>
+    <div class="cc holo tilt">
+      <div class="cn">Análise e Desenvolvimento de Sistemas</div>
+      <div class="ci">Estácio</div>
+      <div class="cd">Jan 2021 – Jul 2023 · Bacharelado · Concluído</div>
+    </div>
+  </div>
+  </section>
 
   <!-- LINKS -->
   <section id="p-links" class="panel reveal">
-  <h2 class="sec"><span>// CONTACTOS &amp; REDES</span></h2>
+  <h2 class="sec">Contactos e redes</h2>
 
   <a class="li tilt reveal" href="https://www.linkedin.com/in/antoniojrms/" target="_blank" rel="noopener noreferrer">
     <div class="li-ico"><ion-icon name="logo-linkedin"></ion-icon></div>
@@ -1349,89 +1378,13 @@
 
   </section>
 
-  <!-- CERTIFICAÇÕES -->
-  <section id="p-certs" class="panel reveal">
-  <h2 class="sec"><span>// CERTIFICAÇÕES · 12</span></h2>
-  <div class="cert-grid">
-    <div class="cc holo tilt">
-      <div class="cn">Perícia Digital, Investigação e Prevenção a Fraudes na Era da IA</div>
-      <div class="ci">IBSEC - Instituto Brasileiro de Cibersegurança</div>
-      <div class="cd">jul. 2026 · ID: 5de5e06d081280a1</div>
-      <a class="cl" href="https://certs.ibsec.com.br?cert_hash=5de5e06d081280a1" target="_blank" rel="noopener noreferrer">▸ VER CREDENCIAL</a>
-    </div>
-    <div class="cc holo tilt">
-      <div class="cn">Analista SOC na Era da IA</div>
-      <div class="ci">IBSEC - Instituto Brasileiro de Cibersegurança</div>
-      <div class="cd">jul. 2026 · ID: 77aef6ff0ac2180c</div>
-      <a class="cl" href="https://certs.ibsec.com.br?cert_hash=77aef6ff0ac2180c" target="_blank" rel="noopener noreferrer">▸ VER CREDENCIAL</a>
-    </div>
-    <div class="cc holo tilt"><div class="cn">Nexthink Associate</div><div class="ci">Nexthink</div></div>
-    <div class="cc holo tilt"><div class="cn">IT Support Associate</div><div class="ci">Nexthink</div></div>
-    <div class="cc holo tilt"><div class="cn">IT Support Professional</div><div class="ci">Nexthink</div></div>
-    <div class="cc holo tilt">
-      <div class="cn">CRPO — Certified Ransomware Protection Officer</div>
-      <div class="ci">ICTTF - United for Digital Resilience</div>
-      <div class="cd">fev. 2026 · ID: 64d63660ac9488bbf50f3e76</div>
-      <a class="cl" href="https://mycourse.app/cuewiFxSN4aozzbr1" target="_blank" rel="noopener noreferrer">▸ VER CREDENCIAL</a>
-    </div>
-    <div class="cc holo tilt">
-      <div class="cn">Introduction to Cybersecurity</div>
-      <div class="ci">Cisco</div>
-      <div class="cd">fev. 2026</div>
-      <a class="cl" href="https://www.credly.com/badges/b3bd9674-3b27-4a63-b90f-cad1fb4c59a2/linked_in_profile" target="_blank" rel="noopener noreferrer">▸ VER CREDENCIAL</a>
-    </div>
-    <div class="cc holo tilt">
-      <div class="cn">Segurança em Linux</div>
-      <div class="ci">IBSEC - Instituto Brasileiro de Cibersegurança</div>
-      <div class="cd">fev. 2026</div>
-      <a class="cl" href="https://certs.ibsec.com.br?cert_hash=c9966ec4d0b375a0" target="_blank" rel="noopener noreferrer">▸ VER CREDENCIAL</a>
-    </div>
-    <div class="cc holo tilt">
-      <div class="cn">Getting Started in Cybersecurity 3.0</div>
-      <div class="ci">Fortinet</div>
-      <div class="cd">fev. 2026</div>
-      <a class="cl" href="https://www.credly.com/badges/13ec5088-ef79-4844-a36c-31bb2120385e/linked_in_profile" target="_blank" rel="noopener noreferrer">▸ VER CREDENCIAL</a>
-    </div>
-    <div class="cc holo tilt"><div class="cn">Introdução ao Sistema Operacional Linux</div><div class="ci">Udemy</div><div class="cd">jan. 2026</div></div>
-    <div class="cc holo tilt"><div class="cn">Hacker Ético Profissional com Kali Linux v2023</div><div class="ci">Udemy</div><div class="cd">mai. 2023</div></div>
-    <div class="cc holo tilt"><div class="cn">Redes TCP/IP</div><div class="ci">Udemy</div><div class="cd">mai. 2022</div></div>
-  </div>
-  </section>
-
-  <!-- PROJETOS -->
-  <section id="p-proj" class="panel reveal">
-  <h2 class="sec"><span>// PROJETOS EM DESTAQUE</span></h2>
-  <div id="feat-list"></div>
-  <button id="proj-all" type="button" onclick="openM('proj')">Ver todos os projetos <ion-icon name="arrow-forward-outline"></ion-icon></button>
-  </section>
-
-  <!-- FORMAÇÃO -->
-  <section id="p-edu" class="panel reveal">
-  <h2 class="sec"><span>// FORMAÇÃO ACADÉMICA</span></h2>
-    <div class="cc holo tilt">
-      <div class="cn">MBA em Cybersecurity e Cybercrimes</div>
-      <div class="ci">Anhanguera Educacional</div>
-      <div class="cd">Jul 2023 – Mai 2024 · Pós-graduação · Concluído</div>
-    </div>
-    <div class="cc holo tilt">
-      <div class="cn">Graphic Design</div>
-      <div class="ci">Anhanguera Educacional</div>
-      <div class="cd">Nov 2023 – Mar 2024 · Pós-graduação · Concluído</div>
-    </div>
-    <div class="cc holo tilt">
-      <div class="cn">Análise e Desenvolvimento de Sistemas</div>
-      <div class="ci">Estácio</div>
-      <div class="cd">Jan 2021 – Jul 2023 · Bacharelado · Concluído</div>
-    </div>
-  </section>
-
   <!-- INTERACTIVE TERMINAL -->
   <div id="term" class="reveal">
     <div id="th">
       <span class="td tdr"></span>
       <span class="td tdy"></span>
       <span class="td tdg"></span>
-      <span style="margin-left:8px;font-size:11px;">bash — antonio@sec-shell — 80×24</span>
+      <span style="margin-left:8px;font-size:13px;">bash — antonio@sec-shell — 80×24</span>
     </div>
     <div id="to">
       <div class="tl info">Sistema inicializado. Operador identificado: <span style="color:var(--g)">ANTÓNIO SALVADOR</span></div>
@@ -1447,6 +1400,45 @@
 
   <footer class="reveal">// © 2026 ANTÓNIO SALVADOR · INFOSEC · ALL RIGHTS RESERVED //</footer>
 </div>
+
+  <!-- JARVIS WIDGET -->
+    <div id="jarvis" popover role="dialog" aria-label="Conversa com o JARVIS">
+      <span class="jv-corner tl"></span>
+      <span class="jv-corner tr"></span>
+      <span class="jv-corner bl"></span>
+      <span class="jv-corner br"></span>
+      <div id="jv-head">
+        <div id="jv-avatar-wrap">
+          <div class="jv-ring r2"></div>
+          <div class="jv-ring r1"></div>
+          <div id="jv-avatar">J</div>
+        </div>
+        <div>
+          <div id="jv-name">JARVIS</div>
+          <div id="jv-status"><span class="blink-dot"></span>Assistente virtual do António — online</div>
+        </div>
+        <button id="jv-close" type="button" popovertarget="jarvis" popovertargetaction="hide" aria-label="Fechar conversa">✕</button>
+      </div>
+      <div id="jv-msgs">
+        <div class="jv-msg bot" id="jv-greeting">Bah, tchê! Eu sou o JARVIS, o assistente do António. Pergunta à vontade sobre a carreira dele, o cargo atual, as certificações, os idiomas ou a formação — ou deixa um recado pra ele.</div>
+      </div>
+      <div id="jv-suggestions">
+        <button class="jv-chip" type="button" data-q="Qual é o cargo atual dele?"><ion-icon name="briefcase-outline"></ion-icon> Cargo atual</button>
+        <button class="jv-chip" type="button" data-q="Quais certificações ele tem?"><ion-icon name="ribbon-outline"></ion-icon> Certificações</button>
+        <button class="jv-chip" type="button" data-q="Quais idiomas ele fala?"><ion-icon name="language-outline"></ion-icon> Idiomas</button>
+        <button class="jv-chip" type="button" data-q="Qual a formação acadêmica dele?"><ion-icon name="school-outline"></ion-icon> Formação</button>
+      </div>
+      <div id="jv-typing" style="display:none;">
+        <span class="jv-dots"><span></span><span></span><span></span></span>
+        JARVIS ESTÁ PROCESSANDO
+      </div>
+      <form id="jv-form">
+        <input id="jv-input" type="text" aria-label="Pergunta para o JARVIS" placeholder="Pergunte algo ao JARVIS..." autocomplete="off" maxlength="300"/>
+        <button type="submit" id="jv-send" aria-label="Enviar">➤</button>
+      </form>
+      <button id="jv-leave-msg" type="button" popovertarget="jarvis" popovertargetaction="hide" onclick="openM('recado')"><ion-icon name="paper-plane-outline"></ion-icon> Deixar recado para o António</button>
+    </div>
+<button id="jv-open" type="button" popovertarget="jarvis" aria-label="Perguntar ao JARVIS"><ion-icon name="chatbubble-ellipses-outline" aria-hidden="true"></ion-icon><span>Perguntar ao JARVIS</span></button>
 
 <!-- MODAL RECADO -->
 <div id="m-recado" class="mov" onclick="overlayClick(event,'recado')">
@@ -1599,22 +1591,18 @@ function endBoot() {
   const b = document.getElementById('boot');
   b.classList.add('out');
   setTimeout(() => b.style.display = 'none', 520);
-  startUptime();
   startCounters();
   startTyping();
   showWelcome();
-  decodeJarvisGreeting();
 }
 
 function skipBoot() {
   booting = false;
   t0 = Date.now();
   document.getElementById('boot').style.display = 'none';
-  startUptime();
   startCounters();
   startTyping();
   showWelcome();
-  decodeJarvisGreeting();
 }
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -1678,47 +1666,7 @@ function closeWelcome() {
 }
 
 function showWelcome() {
-  const ua = navigator.userAgent;
-  const isMobile = /Mobi|Android|iPhone|iPad/i.test(ua);
-  let browser = 'Desconhecido';
-  if (ua.includes('Edg/')) browser = 'Edge';
-  else if (ua.includes('OPR/') || ua.includes('Opera')) browser = 'Opera';
-  else if (ua.includes('Firefox/')) browser = 'Firefox';
-  else if (ua.includes('Chrome/')) browser = 'Chrome';
-  else if (ua.includes('Safari/')) browser = 'Safari';
-  let os = 'Desconhecido';
-  if (ua.includes('Windows')) os = 'Windows';
-  else if (/iPhone|iPad/.test(ua)) os = 'iOS';
-  else if (ua.includes('Mac OS')) os = 'macOS';
-  else if (ua.includes('Android')) os = 'Android';
-  else if (ua.includes('Linux')) os = 'Linux';
-
-  const rowsData = [
-    ['Dispositivo', os + ' · ' + (isMobile ? 'Mobile' : 'Desktop')],
-    ['Navegador', browser],
-    ['Ecrã', screen.width + '×' + screen.height + ' px'],
-    ['Idioma', navigator.language || '—'],
-  ];
-
-  const helloEl = document.getElementById('w-hello');
-  const rowsEl = document.getElementById('w-rows');
-  const card = document.getElementById('welcome');
-
-  function buildRows() {
-    rowsEl.innerHTML = '';
-    rowsData.forEach(([label, value]) => {
-      const dt = document.createElement('dt');
-      dt.textContent = label;
-      const dd = document.createElement('dd');
-      dd.textContent = value;
-      rowsEl.appendChild(dt);
-      rowsEl.appendChild(dd);
-    });
-  }
-
-  card.classList.add('show');
-  decodeReveal('Bem-vindo(a)!', helloEl, { onDone: buildRows });
-
+  document.getElementById('welcome').classList.add('show');
   setTimeout(closeWelcome, 12000);
 }
 
@@ -1743,6 +1691,8 @@ function decodeJarvisGreeting() {
   });
 }
 
+document.getElementById('jarvis').addEventListener('toggle', decodeJarvisGreeting);
+
 /* ── CLOCK ── */
 function tick() {
   const n = new Date();
@@ -1750,18 +1700,6 @@ function tick() {
   document.getElementById('clk').textContent = `${pad(n.getHours())}:${pad(n.getMinutes())}:${pad(n.getSeconds())}`;
 }
 tick(); setInterval(tick, 1000);
-
-/* ── UPTIME ── */
-function startUptime() {
-  setInterval(() => {
-    const e = Date.now() - t0;
-    const pad = v => String(v).padStart(2,'0');
-    const h = Math.floor(e / 3600000);
-    const m = Math.floor((e % 3600000) / 60000);
-    const s = Math.floor((e % 60000) / 1000);
-    document.getElementById('uptime').textContent = `${pad(h)}:${pad(m)}:${pad(s)}`;
-  }, 1000);
-}
 
 /* ── CONTADORES DO PERFIL ── */
 function countUp(el, n) {
@@ -1776,7 +1714,6 @@ function countUp(el, n) {
 
 async function startCounters() {
   countUp(document.getElementById('st-cert'), document.querySelectorAll('#p-certs .cc').length);
-  countUp(document.getElementById('st-anos'), new Date().getFullYear() - 2021); // ADS começou em 2021
   const n = await loadProjects();
   if (n) countUp(document.getElementById('st-proj'), n);
 }
@@ -1995,8 +1932,8 @@ function buildProjCard({ icon, name, desc, lang, liveUrl, ghUrl, badge, updated,
     <div class="proj-meta">
       ${lang ? `<span class="proj-lang ${escapeHtml(langClass)}">${escapeHtml(lang)}</span>` : ''}
       ${badge ? `<span class="proj-lang" style="color:var(--c);border-color:rgba(0,229,255,.25);background:rgba(0,229,255,.06);">${escapeHtml(badge)}</span>` : ''}
-      ${updated ? `<span style="font-size:11px;color:var(--td);">Atualizado: ${escapeHtml(updated)}</span>` : ''}
-      ${stars > 0 ? `<span style="font-size:11px;color:var(--td);">★ ${escapeHtml(stars)}</span>` : ''}
+      ${updated ? `<span style="font-size:13px;color:var(--td);">Atualizado: ${escapeHtml(updated)}</span>` : ''}
+      ${stars > 0 ? `<span style="font-size:13px;color:var(--td);">★ ${escapeHtml(stars)}</span>` : ''}
     </div>
     <div class="proj-btns">
       ${safeGhUrl  ? `<a class="proj-btn gh"   href="${safeGhUrl}"  target="_blank" rel="noopener noreferrer">⌥ Ver Código</a>` : ''}
@@ -2055,7 +1992,7 @@ async function fetchProjects() {
   } catch(e) {
     // Se a API falhar, mostra pelo menos os extras
     const extraHtml = EXTRA_PROJECTS.map(p => buildProjCard(p)).join('');
-    el.innerHTML = extraHtml + `<div class="proj-loading" style="margin-top:10px;">Não foi possível carregar repositórios GitHub.<br><span style="color:var(--r);font-size:10px;">${escapeHtml(e.message)}</span></div>`;
+    el.innerHTML = extraHtml + `<div class="proj-loading" style="margin-top:10px;">Não foi possível carregar repositórios GitHub.<br><span style="color:var(--r);font-size:13px;">${escapeHtml(e.message)}</span></div>`;
     renderProjFilters();
     return 0;
   }
