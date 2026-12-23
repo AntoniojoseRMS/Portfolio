@@ -1982,7 +1982,7 @@ window.openM = function(id) {
 /* ── CONFIG COMPARTILHADA (ntfy.sh) ── */
 const NTFY_TOPIC = 'antonio-portfolio-d82271601989';
 const NTFY_URL = 'https://ntfy.sh/' + NTFY_TOPIC;
-// Contacto obrigatório (JARVIS e recados): celular com DDD (10-11 dígitos; com +55, 12-13) e e-mail.
+// Contacto obrigatório nos recados: celular com DDD (10-11 dígitos; com +55, 12-13) e e-mail.
 const celularValido = (t) => { const n = t.replace(/\D/g, '').length; return n >= 10 && n <= 13; };
 const emailValido = (t) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t);
 
@@ -2101,62 +2101,11 @@ const JARVIS_WORKER_URL = 'https://jarvis-portfolio.antoniojmoraissalvador.worke
     chipsEl.querySelectorAll('.jv-chip').forEach((c) => { c.disabled = busy; });
   }
 
-  // Identificação antes da 1ª resposta, em tom gaúcho: nome -> celular + e-mail (obrigatórios,
-  // na mesma mensagem ou em separado) -> responde a pergunta guardada.
-  let etapa = 'nome'; // 'nome' (ainda não perguntou) | 'aguarda-nome' | 'aguarda-contato' | 'ok'
-  let pergunta = '';
-  let nomeVisitante = '';
-  // shortcut: adivinha pelo fim do 1º nome (Maria -> guria, João -> guri); na dúvida usa "tchê", que serve a todos.
-  const trata = () => {
-    const fim = nomeVisitante.trim().split(/\s+/)[0].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').slice(-1);
-    return fim === 'a' ? 'guria' : fim === 'o' ? 'guri' : 'tchê';
-  };
+  let convidou = false; // o convite para deixar contacto aparece só uma vez
 
-  function receber(text) {
-    if (etapa === 'ok') {
-      logEv(`perguntou ao JARVIS: ${text}`);
-      return ask(text);
-    }
+  async function ask(text) {
+    logEv(`perguntou ao JARVIS: ${text}`);
     addMsg('user', text);
-    if (etapa === 'nome') {
-      pergunta = text;
-      logEv(`perguntou ao JARVIS: ${text}`);
-      etapa = 'aguarda-nome';
-      addMsg('bot', 'Mas bá, que bom te ver por aqui, vivente! Antes de te responder, me conta: qual é o teu nome?');
-    } else if (etapa === 'aguarda-nome') {
-      nomeVisitante = text.slice(0, 60);
-      sessao.nome = nomeVisitante;
-      logEv(`informou o nome: ${nomeVisitante}`);
-      etapa = 'aguarda-contato';
-      addMsg('bot', 'Tchê! Pra não ficarmos como totais desconhecidos — eu, tu e o António —, me passa teu número de celular com DDD e um e-mail, que daí a gente segue a prosa!');
-    } else {
-      // Aceita os dois juntos ("(51) 99999-8888 e joao@x.com") ou um de cada vez.
-      const email = (text.match(/[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+/) || [''])[0].slice(0, 100);
-      const tel = (text.replace(email, '').match(/[+(\d][\d\s().-]*\d/) || [''])[0].slice(0, 20);
-      if (email && emailValido(email) && !sessao.email) {
-        sessao.email = email;
-        logEv(`informou o e-mail: ${email}`);
-      }
-      if (celularValido(tel) && !sessao.tel) {
-        sessao.tel = tel;
-        logEv(`informou o celular: ${sessao.tel}`);
-      }
-      if (!sessao.tel && !sessao.email) {
-        addMsg('bot', 'Tchê! Está faltando tu informar teu e-mail e número do celular.');
-      } else if (!sessao.tel) {
-        addMsg('bot', `Tri, o e-mail tá anotado! Agora só falta teu celular com DDD, ${trata()}!`);
-      } else if (!sessao.email) {
-        addMsg('bot', `Bah, ${trata()}, o celular tá anotado! Agora só falta um e-mail, tipo nome@exemplo.com.`);
-      } else {
-        etapa = 'ok';
-        addMsg('bot', 'Bah, tchê, o celular e o e-mail estão anotados!');
-        ask(pergunta, true);
-      }
-    }
-  }
-
-  async function ask(text, jaExibida) {
-    if (!jaExibida) addMsg('user', text);
     history.push({ role: 'user', content: text });
     setBusy(true);
 
@@ -2174,6 +2123,10 @@ const JARVIS_WORKER_URL = 'https://jarvis-portfolio.antoniojmoraissalvador.worke
       const reply = data.reply || 'Bah, deu um branco aqui e não consegui responder. Pergunta de novo?';
       addMsg('bot', reply);
       history.push({ role: 'assistant', content: reply });
+      if (!convidou) {
+        convidou = true;
+        addMsg('bot', 'Se quiseres que o António fale contigo, deixa teu contato no botão "Deixar recado" aqui embaixo. É opcional, tchê!');
+      }
     } catch (e) {
       addMsg('err', 'Barbaridade, o JARVIS rateou e tá fora do ar agora. Deixa um recado no botão aqui embaixo ou fala direto com o António.');
     } finally {
@@ -2187,19 +2140,19 @@ const JARVIS_WORKER_URL = 'https://jarvis-portfolio.antoniojmoraissalvador.worke
     const text = inputEl.value.trim();
     if (!text) return;
     inputEl.value = '';
-    receber(text);
+    ask(text);
   });
 
   chipsEl.addEventListener('click', (e) => {
     const chip = e.target.closest('.jv-chip');
     if (!chip || chip.disabled) return;
-    receber(chip.dataset.q);
+    ask(chip.dataset.q);
   });
 })();
 
 /* ── RESUMO DO ACESSO: enviado após 2 min sem interação (ou ao fechar a aba) ── */
 const IDLE_MS = 120000;
-const sessao = { eventos: [], entrada: new Date(), nome: '', email: '', tel: '' };
+const sessao = { eventos: [], entrada: new Date() };
 let idleTimer;
 
 function logEv(txt) {
@@ -2215,14 +2168,13 @@ function tocar() {
 function enviarSessao() {
   if (!sessao.eventos.length) return; // só avisa se o visitante interagiu
   const linhas = sessao.eventos.splice(0);
-  const nome = sessao.nome || 'Visitante anônimo';
   const msg = [
     `Entrada: ${sessao.entrada.toLocaleString('pt-BR')} · Origem: ${document.referrer || 'direto'}`,
     `Histórico (${linhas.length} ações):`,
     ...linhas,
   ].join('\n');
-  // Push (tópico público) leva só o resumo; o histórico completo, com nome e telefone, vai só no e-mail.
-  enviarAviso('Fim de acesso ao portfolio', nome, sessao.email, sessao.tel, msg,
+  // Push (tópico público) leva só o resumo; o histórico completo vai só no e-mail.
+  enviarAviso('Fim de acesso ao portfolio', 'Visitante', '', '', msg,
     `Visitante terminou o acesso: ${linhas.length} ações. Histórico completo no e-mail.`);
   sessao.entrada = new Date();
 }
